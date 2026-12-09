@@ -1,0 +1,616 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvoiceFlow — Create professional invoices in minutes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#041934',
+        'electric-blue': '#0067D6',
+        'bright-blue': '#0077ED',
+        'cyan': '#12B8F4',
+        'cool-white': '#F5F8FC',
+        'white': '#FFFFFF',
+        'dark-navy': '#10243E',
+        'slate': '#64748B',
+        'light-slate': '#E2E8F0',
+        'deep-navy': '#071426',
+        'success': '#12883E',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#005320',
+        'draft-container': '#EEF1F5',
+        'on-draft-container': '#475569',
+        'light-primary': '#0067D6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#0077ED',
+        'light-primary-container': '#D7E2FF',
+        'light-on-primary-container': '#004492',
+        'light-secondary': '#041934',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#12B8F4',
+        'light-on-tertiary': '#041934',
+        'light-tertiary-container': '#E3F3FF',
+        'light-on-tertiary-container': '#004C68',
+        'light-background': '#F5F8FC',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#F5F8FC',
+        'light-on-surface': '#10243E',
+        'light-on-surface-variant': '#64748B',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'dark-primary': '#498FFF',
+        'dark-on-primary': '#001A40',
+        'dark-primary-container': '#004492',
+        'dark-on-primary-container': '#D7E2FF',
+        'dark-background': '#071426',
+        'dark-surface': '#041934',
+        'dark-surface-subtle': '#071426',
+        'dark-on-surface': '#F5F8FC',
+        'dark-on-surface-variant': '#9AACCE',
+        'dark-outline': '#1E314D',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-cool-white text-dark-navy font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-30 bg-white border-b border-light-slate">
+      <div class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin-desktop h-16 flex items-center justify-between gap-md">
+        <!-- Brand Logo -->
+        <a href="#" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="3" width="20" height="26" rx="4" fill="#041934"></rect>
+            <path d="M9 10H19" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M9 15H15" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M12 22C15.5 22 19.5 19.5 22.5 13.5" stroke="#0067D6" stroke-width="3" stroke-linecap="round"></path>
+            <path d="M18.5 13.5H23V18" stroke="#0077ED" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-title-lg tracking-tight">
+            <span class="text-midnight-navy">Invoice</span><span class="text-electric-blue">Flow</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-xl" aria-label="Primary navigation">
+          <a href="#features" class="font-label text-label-lg text-slate hover:text-midnight-navy transition-colors duration-state-change">Features</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-slate hover:text-midnight-navy transition-colors duration-state-change">How it works</a>
+          <a href="#pricing" class="font-label text-label-lg text-slate hover:text-midnight-navy transition-colors duration-state-change">Pricing</a>
+          <a href="#about" class="font-label text-label-lg text-slate hover:text-midnight-navy transition-colors duration-state-change">About</a>
+        </nav>
+
+        <!-- Desktop Action Buttons -->
+        <div class="hidden lg:flex items-center gap-sm">
+          <!-- COMPONENT: button-secondary -->
+          <a href="#login" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-md py-sm rounded bg-white text-electric-blue border border-electric-blue hover:bg-light-primary-container/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Login</span>
+          </a>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="#pricing" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-md py-sm rounded bg-electric-blue text-white hover:bg-bright-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shadow-sm">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Start free</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-white text-midnight-navy border border-light-slate hover:bg-cool-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-light-slate bg-white px-page-margin-mobile py-md">
+        <nav class="flex flex-col gap-md" aria-label="Mobile navigation">
+          <a href="#features" class="font-label text-label-lg text-dark-navy hover:text-electric-blue py-xs">Features</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-dark-navy hover:text-electric-blue py-xs">How it works</a>
+          <a href="#pricing" class="font-label text-label-lg text-dark-navy hover:text-electric-blue py-xs">Pricing</a>
+          <a href="#about" class="font-label text-label-lg text-dark-navy hover:text-electric-blue py-xs">About</a>
+          <div class="grid grid-cols-2 gap-sm pt-sm border-t border-light-slate">
+            <a href="#login" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-md py-sm rounded bg-white text-electric-blue border border-electric-blue">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Login</span>
+            </a>
+            <a href="#pricing" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-md py-sm rounded bg-electric-blue text-white">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Start free</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="py-2xl px-page-margin-mobile md:px-page-margin-desktop">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-lg">
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-midnight-navy text-balance">
+              Create professional invoices in minutes
+            </h1>
+            <p class="font-body text-body-lg text-on-draft-container max-w-prose text-pretty">
+              Built for freelancers and small businesses who want clean, client-ready invoices without bloated accounting software. Draft, sign, export to PDF, and track every payment in one calm workspace.
+            </p>
+            <div class="flex flex-wrap items-center gap-md pt-xs">
+              <!-- COMPONENT: button-primary -->
+              <a href="#pricing" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-md py-sm rounded bg-electric-blue text-white hover:bg-bright-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shadow-sm">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Start free</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#pricing" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-md py-sm rounded bg-white text-electric-blue border border-electric-blue hover:bg-light-primary-container/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">See pricing</span>
+              </a>
+            </div>
+            <p class="font-label text-label-md text-on-draft-container">
+              No credit card required · Start with 2 free invoices
+            </p>
+          </div>
+
+          <!-- Right Invoice Preview Mockup -->
+          <div class="lg:col-span-6">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-white rounded-md border border-light-slate p-lg md:p-xl shadow-lg flex flex-col gap-lg">
+              <!-- Invoice Header -->
+              <div class="flex flex-wrap items-start justify-between gap-md pb-md border-b border-light-slate">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center gap-sm">
+                    <span class="font-mono text-mono-md text-midnight-navy tabular-nums" data-design-text-token="mono-md">INV-2026-1042</span>
+                    <!-- COMPONENT: badge-status-paid -->
+                    <span data-component-id="badge-status-paid" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Paid</span>
+                    </span>
+                  </div>
+                  <p class="font-body text-body-md text-slate" data-design-text-token="body-md">Issued Dec 7, 2026 · Paid Dec 7, 2026</p>
+                </div>
+                <div class="text-left sm:text-right">
+                  <span class="font-label text-label-sm text-slate block" data-design-text-token="label-sm">Amount paid</span>
+                  <span class="font-headline text-headline-md text-midnight-navy tabular-nums" data-design-text-token="headline-md">$4,850.00</span>
+                </div>
+              </div>
+
+              <!-- Parties -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-slate uppercase" data-design-text-token="label-sm">From</span>
+                  <p class="font-title text-title-md text-midnight-navy" data-design-text-token="title-md">Northstar Design Co.</p>
+                  <p class="font-body text-body-md text-slate" data-design-text-token="body-md">billing@northstardesign.co</p>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-slate uppercase" data-design-text-token="label-sm">Bill to</span>
+                  <p class="font-title text-title-md text-midnight-navy" data-design-text-token="title-md">Acme Studio LLC</p>
+                  <p class="font-body text-body-md text-slate" data-design-text-token="body-md">accounts@acmestudio.com</p>
+                </div>
+              </div>
+
+              <!-- Line Items -->
+              <div class="rounded bg-cool-white border border-light-slate overflow-hidden">
+                <div class="grid grid-cols-12 px-md py-sm border-b border-light-slate text-on-draft-container">
+                  <span class="col-span-6 font-label text-label-sm uppercase" data-design-text-token="label-sm">Description</span>
+                  <span class="col-span-2 font-label text-label-sm uppercase text-right" data-design-text-token="label-sm">Qty</span>
+                  <span class="col-span-4 font-label text-label-sm uppercase text-right" data-design-text-token="label-sm">Amount</span>
+                </div>
+                <div class="divide-y divide-light-slate bg-white">
+                  <div class="grid grid-cols-12 px-md py-sm items-center">
+                    <span class="col-span-6 font-body text-body-md text-dark-navy" data-design-text-token="body-md">Brand Identity &amp; Guidelines</span>
+                    <span class="col-span-2 font-mono text-mono-md text-slate text-right tabular-nums" data-design-text-token="mono-md">1</span>
+                    <span class="col-span-4 font-mono text-mono-md text-midnight-navy text-right tabular-nums" data-design-text-token="mono-md">$2,400.00</span>
+                  </div>
+                  <div class="grid grid-cols-12 px-md py-sm items-center">
+                    <span class="col-span-6 font-body text-body-md text-dark-navy" data-design-text-token="body-md">Design System Components</span>
+                    <span class="col-span-2 font-mono text-mono-md text-slate text-right tabular-nums" data-design-text-token="mono-md">1</span>
+                    <span class="col-span-4 font-mono text-mono-md text-midnight-navy text-right tabular-nums" data-design-text-token="mono-md">$1,650.00</span>
+                  </div>
+                  <div class="grid grid-cols-12 px-md py-sm items-center">
+                    <span class="col-span-6 font-body text-body-md text-dark-navy" data-design-text-token="body-md">Responsive Prototype QA</span>
+                    <span class="col-span-2 font-mono text-mono-md text-slate text-right tabular-nums" data-design-text-token="mono-md">8 hrs</span>
+                    <span class="col-span-4 font-mono text-mono-md text-midnight-navy text-right tabular-nums" data-design-text-token="mono-md">$800.00</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Signature & Payment Footer -->
+              <div class="flex flex-wrap items-end justify-between gap-md pt-sm border-t border-light-slate">
+                <div class="flex flex-col gap-xs">
+                  <svg width="144" height="36" viewBox="0 0 144 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Digital signature of Elena Vance">
+                    <path d="M6 27C14 11 22 7 25 22C27 30 33 13 38 14C42 15 41 25 46 24C52 23 58 10 63 18C67 24 72 17 77 18C84 19 92 14 102 16C112 18 124 14 138 15" stroke="#041934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                  <span class="font-label text-label-sm text-slate" data-design-text-token="label-sm">Signed by Elena Vance · Dec 7, 2026</span>
+                </div>
+                <div class="text-left sm:text-right">
+                  <span class="font-label text-label-sm text-slate block" data-design-text-token="label-sm">Total (USD)</span>
+                  <span class="font-headline text-title-lg text-midnight-navy tabular-nums" data-design-text-token="title-lg">$4,850.00</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section id="features" class="py-2xl px-page-margin-mobile md:px-page-margin-desktop bg-white border-y border-light-slate">
+        <div class="max-w-7xl mx-auto flex flex-col gap-xl">
+          <div class="max-w-2xl flex flex-col gap-sm">
+            <h2 class="font-headline text-headline-lg text-midnight-navy text-balance">
+              Everything you need to send invoices with confidence
+            </h2>
+            <p class="font-body text-body-lg text-slate text-pretty">
+              Thoughtful defaults and focused tools that turn billing from a weekly chore into a two-minute routine.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+            <!-- Feature 1 -->
+            <article class="bg-cool-white rounded-md border border-light-slate p-lg flex flex-col gap-md h-full">
+              <div class="w-10 h-10 rounded bg-white border border-light-slate flex items-center justify-center text-electric-blue">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">layers</span>
+              </div>
+              <h3 class="font-title text-title-lg text-midnight-navy">Industry templates</h3>
+              <p class="font-body text-body-md text-on-draft-container text-pretty">
+                Start with clean layouts tailored for design studios, consultants, developers, and trades—ready for your logo and brand colors.
+              </p>
+            </article>
+
+            <!-- Feature 2 -->
+            <article class="bg-cool-white rounded-md border border-light-slate p-lg flex flex-col gap-md h-full">
+              <div class="w-10 h-10 rounded bg-white border border-light-slate flex items-center justify-center text-electric-blue">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">draw</span>
+              </div>
+              <h3 class="font-title text-title-lg text-midnight-navy">Built-in signatures</h3>
+              <p class="font-body text-body-md text-on-draft-container text-pretty">
+                Draw, type, or upload your authorized signature directly onto any invoice so approvals and client sign-offs stay official.
+              </p>
+            </article>
+
+            <!-- Feature 3 -->
+            <article class="bg-cool-white rounded-md border border-light-slate p-lg flex flex-col gap-md h-full">
+              <div class="w-10 h-10 rounded bg-white border border-light-slate flex items-center justify-center text-electric-blue">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">currency_exchange</span>
+              </div>
+              <h3 class="font-title text-title-lg text-midnight-navy">Multiple currencies</h3>
+              <p class="font-body text-body-md text-on-draft-container text-pretty">
+                Bill international clients in USD, EUR, GBP, CAD, or AUD with automatic symbol formatting and clean tabular totals.
+              </p>
+            </article>
+
+            <!-- Feature 4 -->
+            <article class="bg-cool-white rounded-md border border-light-slate p-lg flex flex-col gap-md h-full">
+              <div class="w-10 h-10 rounded bg-white border border-light-slate flex items-center justify-center text-electric-blue">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">picture_as_pdf</span>
+              </div>
+              <h3 class="font-title text-title-lg text-midnight-navy">Instant PDF download</h3>
+              <p class="font-body text-body-md text-on-draft-container text-pretty">
+                Export crisp, print-ready PDF invoices in a single click with sharp typography, itemized tax rows, and zero layout shifts.
+              </p>
+            </article>
+
+            <!-- Feature 5 -->
+            <article class="bg-cool-white rounded-md border border-light-slate p-lg flex flex-col gap-md h-full">
+              <div class="w-10 h-10 rounded bg-white border border-light-slate flex items-center justify-center text-electric-blue">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span>
+              </div>
+              <h3 class="font-title text-title-lg text-midnight-navy">Track paid &amp; unpaid</h3>
+              <p class="font-body text-body-md text-on-draft-container text-pretty">
+                Know where every dollar stands at a glance with clear Draft, Published, and Paid status badges across your invoice list.
+              </p>
+            </article>
+
+            <!-- Feature 6 (AI) -->
+            <article class="bg-cool-white rounded-md border border-light-slate p-lg flex flex-col gap-md h-full">
+              <div class="flex items-center justify-between gap-sm">
+                <div class="w-10 h-10 rounded bg-white border border-light-slate flex items-center justify-center text-electric-blue">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+                </div>
+                <!-- COMPONENT: badge-ai -->
+                <span data-component-id="badge-ai" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cyan text-midnight-navy">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span>
+                  <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">AI</span>
+                </span>
+              </div>
+              <h3 class="font-title text-title-lg text-midnight-navy">AI-written notes</h3>
+              <p class="font-body text-body-md text-on-draft-container text-pretty">
+                Turn brief project summaries into polite payment terms, thank-you notes, and itemized descriptions in seconds.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section id="how-it-works" class="py-2xl px-page-margin-mobile md:px-page-margin-desktop">
+        <div class="max-w-7xl mx-auto flex flex-col gap-xl">
+          <div class="max-w-2xl flex flex-col gap-sm">
+            <h2 class="font-headline text-headline-lg text-midnight-navy text-balance">
+              From blank page to paid in three steps
+            </h2>
+            <p class="font-body text-body-lg text-on-draft-container text-pretty">
+              No steep learning curve or complex setup. Open InvoiceFlow and send your first invoice right away.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+            <article class="bg-white rounded-md border border-light-slate p-lg shadow-sm flex flex-col gap-md h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-electric-blue">Step 1</span>
+                <span class="material-symbols-outlined text-[22px] text-midnight-navy" aria-hidden="true">edit_document</span>
+              </div>
+              <h3 class="font-title text-title-lg text-midnight-navy">Create</h3>
+              <p class="font-body text-body-md text-slate text-pretty">
+                Choose an industry template, enter your client details, and add billable line items with quantities, rates, and tax.
+              </p>
+            </article>
+
+            <article class="bg-white rounded-md border border-light-slate p-lg shadow-sm flex flex-col gap-md h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-electric-blue">Step 2</span>
+                <span class="material-symbols-outlined text-[22px] text-midnight-navy" aria-hidden="true">ink_pen</span>
+              </div>
+              <h3 class="font-title text-title-lg text-midnight-navy">Customize and sign</h3>
+              <p class="font-body text-body-md text-slate text-pretty">
+                Select your billing currency, add payment notes, and apply your signature so every invoice reflects your brand.
+              </p>
+            </article>
+
+            <article class="bg-white rounded-md border border-light-slate p-lg shadow-sm flex flex-col gap-md h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-electric-blue">Step 3</span>
+                <span class="material-symbols-outlined text-[22px] text-midnight-navy" aria-hidden="true">download_done</span>
+              </div>
+              <h3 class="font-title text-title-lg text-midnight-navy">Download and track</h3>
+              <p class="font-body text-body-md text-slate text-pretty">
+                Download a clean PDF to send to your client and keep tabs on Draft, Published, and Paid statuses from your dashboard.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Section -->
+      <section id="pricing" class="py-2xl px-page-margin-mobile md:px-page-margin-desktop bg-white border-y border-light-slate">
+        <div class="max-w-7xl mx-auto flex flex-col gap-xl">
+          <div class="max-w-2xl flex flex-col gap-sm">
+            <h2 class="font-headline text-headline-lg text-midnight-navy text-balance">
+              Simple, transparent pricing
+            </h2>
+            <p class="font-body text-body-lg text-slate text-pretty">
+              Start free with everything you need to send your first invoices, then upgrade as your client roster grows.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg items-stretch">
+            <!-- Free Plan -->
+            <article class="bg-cool-white rounded-md border border-light-slate p-lg flex flex-col justify-between gap-lg h-full">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <h3 class="font-title text-title-lg text-midnight-navy">Free</h3>
+                  <!-- COMPONENT: badge-plan-free -->
+                  <span data-component-id="badge-plan-free" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-draft-container text-on-draft-container border border-light-slate">
+                    <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">FREE</span>
+                  </span>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <span class="font-display text-display-lg text-midnight-navy tabular-nums">$0</span>
+                  <span class="font-body text-body-md text-on-draft-container">/month</span>
+                </div>
+                <p class="font-body text-body-md text-on-draft-container">For solo freelancers sending their first client invoices.</p>
+                <ul class="flex flex-col gap-sm pt-sm border-t border-light-slate">
+                  <li class="flex items-center gap-sm font-body text-body-md text-dark-navy">
+                    <span class="material-symbols-outlined text-[18px] text-electric-blue" aria-hidden="true">check</span>
+                    <span>2 invoices</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-md text-dark-navy">
+                    <span class="material-symbols-outlined text-[18px] text-electric-blue" aria-hidden="true">check</span>
+                    <span>2 templates</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-md text-dark-navy">
+                    <span class="material-symbols-outlined text-[18px] text-electric-blue" aria-hidden="true">check</span>
+                    <span>Signature</span>
+                  </li>
+                </ul>
+              </div>
+              <a href="#signup-free" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-md py-sm rounded bg-white text-electric-blue border border-electric-blue hover:bg-light-primary-container/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Start free</span>
+              </a>
+            </article>
+
+            <!-- Pro Plan (Most Popular) -->
+            <article class="bg-white rounded-md border-2 border-electric-blue p-lg shadow-md flex flex-col justify-between gap-lg h-full">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <h3 class="font-title text-title-lg text-midnight-navy">Pro</h3>
+                  <!-- COMPONENT: badge-status-published -->
+                  <span data-component-id="badge-status-published" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Most popular</span>
+                  </span>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <span class="font-display text-display-lg text-midnight-navy tabular-nums">$5</span>
+                  <span class="font-body text-body-md text-slate">/month</span>
+                </div>
+                <p class="font-body text-body-md text-slate">For active freelancers and studios billing clients every week.</p>
+                <ul class="flex flex-col gap-sm pt-sm border-t border-light-slate">
+                  <li class="flex items-center gap-sm font-body text-body-md text-dark-navy">
+                    <span class="material-symbols-outlined text-[18px] text-electric-blue" aria-hidden="true">check</span>
+                    <span>Unlimited invoices</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-md text-dark-navy">
+                    <span class="material-symbols-outlined text-[18px] text-electric-blue" aria-hidden="true">check</span>
+                    <span>All templates</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-md text-dark-navy">
+                    <span class="material-symbols-outlined text-[18px] text-electric-blue" aria-hidden="true">check</span>
+                    <span>All signature types</span>
+                  </li>
+                </ul>
+              </div>
+              <a href="#signup-pro" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center px-md py-sm rounded bg-electric-blue text-white hover:bg-bright-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change shadow-sm">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Start free</span>
+              </a>
+            </article>
+
+            <!-- Advanced Plan -->
+            <article class="bg-cool-white rounded-md border border-light-slate p-lg flex flex-col justify-between gap-lg h-full">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <h3 class="font-title text-title-lg text-midnight-navy">Advanced</h3>
+                  <!-- COMPONENT: badge-ai -->
+                  <span data-component-id="badge-ai" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cyan text-midnight-navy">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span>
+                    <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">AI</span>
+                  </span>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <span class="font-display text-display-lg text-midnight-navy tabular-nums">$8</span>
+                  <span class="font-body text-body-md text-on-draft-container">/month</span>
+                </div>
+                <p class="font-body text-body-md text-on-draft-container">For growing small businesses automating invoice copy and terms.</p>
+                <ul class="flex flex-col gap-sm pt-sm border-t border-light-slate">
+                  <li class="flex items-center gap-sm font-body text-body-md text-dark-navy">
+                    <span class="material-symbols-outlined text-[18px] text-electric-blue" aria-hidden="true">check</span>
+                    <span>Everything in Pro</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-md text-dark-navy">
+                    <span class="material-symbols-outlined text-[18px] text-electric-blue" aria-hidden="true">check</span>
+                    <span>AI-written invoice notes</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-md text-dark-navy">
+                    <span class="material-symbols-outlined text-[18px] text-electric-blue" aria-hidden="true">check</span>
+                    <span>Smart payment-term suggestions</span>
+                  </li>
+                </ul>
+              </div>
+              <a href="#signup-advanced" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-md py-sm rounded bg-white text-electric-blue border border-electric-blue hover:bg-light-primary-container/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Start free</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="py-2xl px-page-margin-mobile md:px-page-margin-desktop">
+        <div class="max-w-4xl mx-auto bg-white rounded-md border border-light-slate p-lg md:p-xl shadow-sm flex flex-col gap-md">
+          <h2 class="font-headline text-headline-lg text-midnight-navy text-balance">
+            Built to help small businesses get paid faster
+          </h2>
+          <p class="font-body text-body-lg text-slate text-pretty">
+            Freelancers and small teams shouldn&#39;t have to wrestle with spreadsheets or enterprise accounting suites just to send a clear invoice. InvoiceFlow focuses on the essentials: crisp presentation, accurate totals, reliable PDFs, and clear payment tracking—so you spend less time chasing paperwork and more time doing great work.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer on Deep Navy -->
+    <footer class="bg-deep-navy text-dark-on-surface border-t border-dark-outline py-xl px-page-margin-mobile md:px-page-margin-desktop">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+        <!-- Brand Logo (Dark Surface) -->
+        <a href="#" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="3" width="20" height="26" rx="4" fill="#041934" stroke="#1E314D" stroke-width="1.5"></rect>
+            <path d="M9 10H19" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M9 15H15" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M12 22C15.5 22 19.5 19.5 22.5 13.5" stroke="#498FFF" stroke-width="3" stroke-linecap="round"></path>
+            <path d="M18.5 13.5H23V18" stroke="#498FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-title-lg tracking-tight">
+            <span class="text-white">Invoice</span><span class="text-dark-primary">Flow</span>
+          </span>
+        </a>
+
+        <div class="flex flex-wrap items-center gap-lg">
+          <a href="#contact" class="font-label text-label-lg text-dark-on-surface-variant hover:text-white transition-colors duration-state-change">Contact</a>
+          <a href="#privacy" class="font-label text-label-lg text-dark-on-surface-variant hover:text-white transition-colors duration-state-change">Privacy</a>
+          <span class="font-body text-body-md text-dark-on-surface-variant">© 2026 InvoiceFlow. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('mobile-menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      if (!toggle || !menu) return;
+      toggle.addEventListener('click', function () {
+        const isOpen = !menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', isOpen);
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+      });
+    })();
+  </script>
+
+
+</body></html>

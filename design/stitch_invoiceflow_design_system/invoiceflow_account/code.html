@@ -1,0 +1,428 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account — InvoiceFlow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#041934',
+        'electric-blue': '#0067D6',
+        'bright-blue': '#0077ED',
+        'cyan': '#12B8F4',
+        'cool-white': '#F5F8FC',
+        'white': '#FFFFFF',
+        'dark-navy': '#10243E',
+        'slate': '#64748B',
+        'light-slate': '#E2E8F0',
+        'deep-navy': '#071426',
+        'success': '#12883E',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#005320',
+        'draft-container': '#EEF1F5',
+        'on-draft-container': '#475569',
+        'light-primary': '#0067D6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#0077ED',
+        'light-primary-container': '#D7E2FF',
+        'light-on-primary-container': '#004492',
+        'light-secondary': '#041934',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#12B8F4',
+        'light-on-tertiary': '#041934',
+        'light-tertiary-container': '#E3F3FF',
+        'light-on-tertiary-container': '#004C68',
+        'light-background': '#F5F8FC',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#F5F8FC',
+        'light-on-surface': '#10243E',
+        'light-on-surface-variant': '#64748B',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'dark-primary': '#498FFF',
+        'dark-on-primary': '#001A40',
+        'dark-primary-container': '#004492',
+        'dark-on-primary-container': '#D7E2FF',
+        'dark-background': '#071426',
+        'dark-surface': '#041934',
+        'dark-surface-subtle': '#071426',
+        'dark-on-surface': '#F5F8FC',
+        'dark-on-surface-variant': '#9AACCE',
+        'dark-outline': '#1E314D',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-cool-white text-dark-navy font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-deep-navy/60 lg:hidden"></div>
+
+    <!-- Left Sidebar (Midnight Navy, matching Workspace shell) -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-midnight-navy text-dark-on-surface border-r border-dark-outline flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-md p-md overflow-y-auto">
+        <div class="flex items-center justify-between gap-sm">
+          <a href="../landing/InvoiceFlowLanding.html" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="4" y="3" width="20" height="26" rx="4" fill="#071426" stroke="#1E314D" stroke-width="1.5"></rect>
+              <path d="M9 10H19" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M9 15H15" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M12 22C15.5 22 19.5 19.5 22.5 13.5" stroke="#498FFF" stroke-width="3" stroke-linecap="round"></path>
+              <path d="M18.5 13.5H23V18" stroke="#498FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span class="font-headline text-title-md tracking-tight">
+              <span class="text-white">Invoice</span><span class="text-dark-primary">Flow</span>
+            </span>
+          </a>
+
+          <button id="sidebar-close" type="button" aria-label="Close sidebar" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-dark-on-surface-variant hover:text-white hover:bg-deep-navy">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- New Invoice Button -->
+        <a href="../workspace/InvoiceFlowWorkspace.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-electric-blue text-white hover:bg-bright-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change shadow-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">New invoice</span>
+        </a>
+
+        <!-- Recent Invoices -->
+        <div class="flex flex-col gap-xs pt-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant uppercase px-xs">Recent invoices</span>
+          <nav class="flex flex-col gap-xs" aria-label="Past invoices">
+            <a href="../workspace/InvoiceFlowWorkspace.html" class="w-full text-left p-sm rounded hover:bg-deep-navy/70 border border-transparent flex flex-col gap-xs transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-mono text-mono-md text-white tabular-nums">INV-1043</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-draft-container text-on-draft-container font-label text-label-sm">Draft</span>
+              </div>
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-body text-body-md text-dark-on-surface-variant truncate">Acme Studio LLC</span>
+                <span class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">$2,450.00</span>
+              </div>
+            </a>
+
+            <a href="../workspace/InvoiceFlowWorkspace.html" class="w-full text-left p-sm rounded hover:bg-deep-navy/70 border border-transparent flex flex-col gap-xs transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-mono text-mono-md text-white tabular-nums">INV-1042</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Paid</span>
+              </div>
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-body text-body-md text-dark-on-surface-variant truncate">Linear Labs Inc.</span>
+                <span class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">$4,850.00</span>
+              </div>
+            </a>
+
+            <a href="../workspace/InvoiceFlowWorkspace.html" class="w-full text-left p-sm rounded hover:bg-deep-navy/70 border border-transparent flex flex-col gap-xs transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-mono text-mono-md text-white tabular-nums">INV-1041</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Published</span>
+              </div>
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-body text-body-md text-dark-on-surface-variant truncate">Brightpath Co.</span>
+                <span class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">$1,920.00</span>
+              </div>
+            </a>
+
+            <a href="../workspace/InvoiceFlowWorkspace.html" class="w-full text-left p-sm rounded hover:bg-deep-navy/70 border border-transparent flex flex-col gap-xs transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-mono text-mono-md text-white tabular-nums">INV-1040</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Paid</span>
+              </div>
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-body text-body-md text-dark-on-surface-variant truncate">Harbor Retail</span>
+                <span class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">$3,100.00</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Account Footer (Active) -->
+      <div class="p-md border-t border-dark-outline bg-deep-navy flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-electric-blue text-white flex items-center justify-center shrink-0 font-label text-label-md">EV</div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-xs">
+              <span class="font-label text-label-md text-white truncate">Elena Vance</span>
+              <span class="inline-flex items-center px-1.5 py-0.5 rounded-sm bg-midnight-navy text-dark-on-surface border border-dark-outline font-label text-label-sm">Free</span>
+            </div>
+            <span class="font-label text-label-sm text-white">Account</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-white border-b border-light-slate px-page-margin-mobile md:px-lg h-16 flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <button id="sidebar-open" type="button" aria-label="Open sidebar" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-white text-midnight-navy border border-light-slate hover:bg-cool-white shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+
+          <a href="../workspace/InvoiceFlowWorkspace.html" class="inline-flex items-center gap-xs font-label text-label-md text-slate hover:text-midnight-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back to workspace</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin-mobile md:p-lg max-w-4xl w-full mx-auto flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-headline text-headline-lg text-midnight-navy">Account settings</h1>
+          <p class="font-body text-body-md text-on-draft-container">Manage your profile, subscription plan, billing history, and workspace preferences.</p>
+        </div>
+
+        <!-- Card 1: Profile -->
+        <section class="bg-white rounded-md border border-light-slate p-lg shadow-sm flex flex-col gap-lg" aria-labelledby="profile-heading">
+          <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-light-slate">
+            <div class="flex items-center gap-md">
+              <div class="w-12 h-12 rounded-full bg-midnight-navy text-white flex items-center justify-center font-headline text-title-lg shrink-0">
+                EV
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h2 id="profile-heading" class="font-title text-title-lg text-midnight-navy">Profile</h2>
+                <p class="font-body text-body-md text-slate">Personal and default billing details</p>
+              </div>
+            </div>
+
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-md py-sm rounded bg-white text-electric-blue border border-electric-blue hover:bg-light-primary-container/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Edit</span>
+            </button>
+          </div>
+
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-slate uppercase">Full name</dt>
+              <dd class="font-body text-body-md text-dark-navy font-medium">Elena Vance</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-slate uppercase">Email</dt>
+              <dd class="font-body text-body-md text-dark-navy font-medium">elena@northstardesign.co</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-slate uppercase">Country</dt>
+              <dd class="font-body text-body-md text-dark-navy font-medium">United States</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-slate uppercase">Default currency</dt>
+              <dd class="font-mono text-mono-md text-dark-navy">USD ($)</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Card 2: Current Plan -->
+        <section class="bg-white rounded-md border border-light-slate p-lg shadow-sm flex flex-col gap-lg" aria-labelledby="plan-heading">
+          <div class="flex flex-wrap items-start justify-between gap-md pb-md border-b border-light-slate">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <h2 id="plan-heading" class="font-title text-title-lg text-midnight-navy">Current plan</h2>
+                <!-- COMPONENT: badge-plan-free -->
+                <span data-component-id="badge-plan-free" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-draft-container text-on-draft-container border border-light-slate">
+                  <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">FREE</span>
+                </span>
+              </div>
+              <p class="font-body text-body-md text-slate">Cycle resets Jan 7, 2027 · $0.00/month</p>
+            </div>
+
+            <!-- COMPONENT: button-primary -->
+            <a href="../billing-checkout/InvoiceFlowPlansCheckout.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-md py-sm rounded bg-electric-blue text-white hover:bg-bright-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue focus-visible:ring-offset-2 transition-colors duration-state-change shadow-sm">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Upgrade</span>
+            </a>
+          </div>
+
+          <!-- Usage Bar -->
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-label text-label-md text-midnight-navy">Monthly invoice usage</span>
+              <span class="font-label text-label-md text-slate tabular-nums">1 of 2 invoices used</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-cool-white border border-light-slate overflow-hidden">
+              <div class="h-full w-1/2 rounded-full bg-electric-blue"></div>
+            </div>
+          </div>
+
+          <!-- Plan Checklist -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm pt-xs">
+            <div class="flex items-center gap-sm font-body text-body-md text-dark-navy">
+              <span class="material-symbols-outlined text-[18px] text-electric-blue" aria-hidden="true">check_circle</span>
+              <span>2 invoices per month</span>
+            </div>
+            <div class="flex items-center gap-sm font-body text-body-md text-dark-navy">
+              <span class="material-symbols-outlined text-[18px] text-electric-blue" aria-hidden="true">check_circle</span>
+              <span>2 starter templates</span>
+            </div>
+            <div class="flex items-center gap-sm font-body text-body-md text-dark-navy">
+              <span class="material-symbols-outlined text-[18px] text-electric-blue" aria-hidden="true">check_circle</span>
+              <span>Typed signature</span>
+            </div>
+            <div class="flex items-center gap-sm font-body text-body-md text-slate">
+              <span class="material-symbols-outlined text-[18px] text-slate" aria-hidden="true">lock</span>
+              <span>Unlimited invoices (Pro)</span>
+            </div>
+            <div class="flex items-center gap-sm font-body text-body-md text-slate">
+              <span class="material-symbols-outlined text-[18px] text-slate" aria-hidden="true">lock</span>
+              <span>All templates &amp; Upload signature (Pro)</span>
+            </div>
+            <div class="flex items-center gap-sm font-body text-body-md text-slate">
+              <span class="material-symbols-outlined text-[18px] text-slate" aria-hidden="true">lock</span>
+              <span>AI-written invoice notes (Advanced)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 3: Payment History -->
+        <section class="bg-white rounded-md border border-light-slate shadow-sm overflow-hidden" aria-labelledby="history-heading">
+          <div class="p-lg pb-md border-b border-light-slate">
+            <h2 id="history-heading" class="font-title text-title-lg text-midnight-navy">Payment history</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-cool-white border-b border-light-slate">
+                  <th class="py-sm px-lg font-label text-label-sm text-on-draft-container uppercase">Date</th>
+                  <th class="py-sm px-lg font-label text-label-sm text-on-draft-container uppercase">Plan</th>
+                  <th class="py-sm px-lg font-label text-label-sm text-on-draft-container uppercase">Amount</th>
+                  <th class="py-sm px-lg font-label text-label-sm text-on-draft-container uppercase">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-slate">
+                <tr>
+                  <td class="py-md px-lg font-body text-body-md text-dark-navy">Dec 7, 2026</td>
+                  <td class="py-md px-lg font-body text-body-md text-dark-navy">Free Plan</td>
+                  <td class="py-md px-lg font-mono text-mono-md text-dark-navy tabular-nums">$0.00</td>
+                  <td class="py-md px-lg">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                      <span>Paid</span>
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-md px-lg font-body text-body-md text-dark-navy">Nov 7, 2026</td>
+                  <td class="py-md px-lg font-body text-body-md text-dark-navy">Free Plan</td>
+                  <td class="py-md px-lg font-mono text-mono-md text-dark-navy tabular-nums">$0.00</td>
+                  <td class="py-md px-lg">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                      <span>Paid</span>
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Card 4: Danger Zone -->
+        <section class="bg-white rounded-md border border-light-error/40 p-lg shadow-sm flex flex-wrap items-center justify-between gap-md" aria-labelledby="danger-heading">
+          <div class="flex flex-col gap-xs max-w-lg">
+            <h2 id="danger-heading" class="font-title text-title-lg text-light-error">Danger zone</h2>
+            <p class="font-body text-body-md text-slate text-pretty">
+              Permanently delete your InvoiceFlow account, saved templates, and all invoice history. This action cannot be undone.
+            </p>
+          </div>
+
+          <button type="button" class="inline-flex items-center justify-center px-md py-sm rounded bg-white text-light-error border border-light-error hover:bg-light-error-container/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error transition-colors duration-state-change shrink-0">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Delete account</span>
+          </button>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('workspace-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('sidebar-open');
+      const closeBtn = document.getElementById('sidebar-close');
+
+      function setSidebar(open) {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+      }
+
+      if (openBtn) openBtn.addEventListener('click', function () { setSidebar(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setSidebar(false); });
+      if (backdrop) backdrop.addEventListener('click', function () { setSidebar(false); });
+    })();
+  </script>
+
+
+</body></html>

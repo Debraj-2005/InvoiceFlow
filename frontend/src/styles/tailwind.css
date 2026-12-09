@@ -1,0 +1,287 @@
+@import "tailwindcss";
+@import "./variables.css";
+
+@theme {
+  --color-midnight-navy: var(--color-midnight-navy);
+  --color-electric-blue: var(--color-electric-blue);
+  --color-bright-blue: var(--color-bright-blue);
+  --color-cyan: var(--color-cyan);
+  --color-cool-white: var(--color-cool-white);
+  --color-white: var(--color-white);
+  --color-dark-navy: var(--color-dark-navy);
+  --color-slate: var(--color-slate);
+  --color-light-slate: var(--color-light-slate);
+  --color-deep-navy: var(--color-deep-navy);
+
+  --color-success: var(--color-success);
+  --color-success-container: var(--color-success-container);
+  --color-on-success-container: var(--color-on-success-container);
+  --color-draft-container: var(--color-draft-container);
+  --color-on-draft-container: var(--color-on-draft-container);
+
+  --color-light-primary: var(--color-light-primary);
+  --color-light-on-primary: var(--color-light-on-primary);
+  --color-light-primary-hover: var(--color-light-primary-hover);
+  --color-light-primary-container: var(--color-light-primary-container);
+  --color-light-on-primary-container: var(--color-light-on-primary-container);
+  --color-light-secondary: var(--color-light-secondary);
+  --color-light-on-secondary: var(--color-light-on-secondary);
+  --color-light-tertiary: var(--color-light-tertiary);
+  --color-light-on-tertiary: var(--color-light-on-tertiary);
+  --color-light-tertiary-container: var(--color-light-tertiary-container);
+  --color-light-on-tertiary-container: var(--color-light-on-tertiary-container);
+  --color-light-background: var(--color-light-background);
+  --color-light-surface: var(--color-light-surface);
+  --color-light-surface-subtle: var(--color-light-surface-subtle);
+  --color-light-on-surface: var(--color-light-on-surface);
+  --color-light-on-surface-variant: var(--color-light-on-surface-variant);
+  --color-light-outline: var(--color-light-outline);
+  --color-light-outline-strong: var(--color-light-outline-strong);
+  --color-light-error: var(--color-light-error);
+  --color-light-on-error: var(--color-light-on-error);
+  --color-light-error-container: var(--color-light-error-container);
+  --color-light-on-error-container: var(--color-light-on-error-container);
+
+  --color-brand-dark-accent: var(--color-brand-dark-accent);
+  --color-brand-dark-text: var(--color-brand-dark-text);
+  --color-brand-dark-muted: var(--color-brand-dark-muted);
+  --color-brand-dark-border: var(--color-brand-dark-border);
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+  --container-2xl: 42rem;
+}
+
+@layer utilities {
+  .text-display-lg {
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.22;
+    letter-spacing: -0.75px;
+    font-weight: 700;
+  }
+
+  .text-headline-lg {
+    font-size: clamp(24px, 2.4vw, 28px);
+    line-height: 1.22;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+  }
+
+  .text-headline-md {
+    font-size: clamp(20px, 2vw, 22px);
+    line-height: 28px;
+    letter-spacing: -0.25px;
+    font-weight: 700;
+  }
+
+  .text-title-lg {
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: -0.15px;
+    font-weight: 600;
+  }
+
+  .text-title-md {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 600;
+  }
+
+  .text-body-lg {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+  }
+
+  .text-body-md {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+  }
+
+  .text-label-lg {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+  }
+
+  .text-label-md {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    font-weight: 600;
+  }
+
+  .text-label-sm {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.3px;
+    font-weight: 600;
+  }
+
+  .text-mono-md {
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 500;
+  }
+}
+
+/* Responsive Auth Split Grid using CSS Grid, minmax(), min(), and clamp() */
+.auth-split-layout {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+}
+
+@media (min-width: 1024px) {
+  .auth-split-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+  }
+}
+
+.auth-brand-panel {
+  padding: clamp(16px, 3.2vw, 48px);
+}
+
+.auth-form-panel {
+  padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 48px);
+}
+
+.auth-form-container {
+  width: min(100%, 448px);
+}
+
+/* Responsive Workspace Placeholder Shell using Grid and minmax() */
+.app-shell-grid {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+}
+
+@media (min-width: 1024px) {
+  .app-shell-grid {
+    grid-template-columns: minmax(240px, 256px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+}
+
+.app-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: clamp(12px, 2vw, 24px);
+}
+
+/* Workspace Split: 1 col below xl, 2 equal minmax(0, 1fr) columns at >= 1280px */
+.workspace-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 24px);
+  align-items: start;
+}
+
+@media (min-width: 1280px) {
+  .workspace-split-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.workspace-main-pad {
+  padding: clamp(16px, 2.5vw, 24px);
+}
+
+.landing-section-pad {
+  padding-block: clamp(36px, 5vw, 48px);
+  padding-inline: var(--space-page-x);
+}
+
+.landing-container {
+  width: min(100%, 1280px);
+  margin-inline: auto;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.modal-enter {
+  transition: transform var(--duration-enter) var(--ease-enter),
+    opacity var(--duration-enter) var(--ease-enter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print-to-PDF: print only the invoice preview card */
+@page {
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .app-shell-grid,
+  .workspace-split-grid,
+  .workspace-main-pad {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .invoice-print-wrapper,
+  .invoice-print-area {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+  }
+
+  .invoice-print-card {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}

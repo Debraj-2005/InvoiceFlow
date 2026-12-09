@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — InvoiceFlow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#041934',
+        'electric-blue': '#0067D6',
+        'bright-blue': '#0077ED',
+        'cyan': '#12B8F4',
+        'cool-white': '#F5F8FC',
+        'white': '#FFFFFF',
+        'dark-navy': '#10243E',
+        'slate': '#64748B',
+        'light-slate': '#E2E8F0',
+        'deep-navy': '#071426',
+        'success': '#12883E',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#005320',
+        'draft-container': '#EEF1F5',
+        'on-draft-container': '#475569',
+        'light-primary': '#0067D6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#0077ED',
+        'light-primary-container': '#D7E2FF',
+        'light-on-primary-container': '#004492',
+        'light-secondary': '#041934',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#12B8F4',
+        'light-on-tertiary': '#041934',
+        'light-tertiary-container': '#E3F3FF',
+        'light-on-tertiary-container': '#004C68',
+        'light-background': '#F5F8FC',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#F5F8FC',
+        'light-on-surface': '#10243E',
+        'light-on-surface-variant': '#64748B',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'dark-primary': '#498FFF',
+        'dark-on-primary': '#001A40',
+        'dark-primary-container': '#004492',
+        'dark-on-primary-container': '#D7E2FF',
+        'dark-background': '#071426',
+        'dark-surface': '#041934',
+        'dark-surface-subtle': '#071426',
+        'dark-on-surface': '#F5F8FC',
+        'dark-on-surface-variant': '#9AACCE',
+        'dark-outline': '#1E314D',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-white text-dark-navy font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Panel: Midnight Navy (collapses to a compact header on mobile) -->
+    <aside class="bg-midnight-navy text-dark-on-surface lg:w-1/2 px-page-margin-mobile py-md lg:p-2xl flex flex-col justify-between gap-lg border-b lg:border-b-0 lg:border-r border-dark-outline">
+      <!-- Brand Logo & Tagline -->
+      <div class="flex flex-col gap-sm">
+        <a href="../landing/InvoiceFlowLanding.html" class="inline-flex items-center gap-sm w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="3" width="20" height="26" rx="4" fill="#071426" stroke="#1E314D" stroke-width="1.5"></rect>
+            <path d="M9 10H19" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M9 15H15" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M12 22C15.5 22 19.5 19.5 22.5 13.5" stroke="#498FFF" stroke-width="3" stroke-linecap="round"></path>
+            <path d="M18.5 13.5H23V18" stroke="#498FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-title-lg tracking-tight">
+            <span class="text-white">Invoice</span><span class="text-dark-primary">Flow</span>
+          </span>
+        </a>
+        <p class="font-body text-body-md lg:text-body-lg text-dark-on-surface-variant max-w-md text-pretty">
+          Clean, client-ready invoicing for freelancers and small businesses.
+        </p>
+      </div>
+
+      <!-- Simple Invoice Illustration (Desktop) -->
+      <div class="hidden lg:flex flex-col items-center justify-center flex-1 py-xl">
+        <svg width="360" height="280" viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="w-full max-w-sm">
+          <!-- Back card -->
+          <rect x="44" y="18" width="272" height="224" rx="12" fill="#071426" stroke="#1E314D" stroke-width="1.5"></rect>
+          <!-- Main invoice sheet -->
+          <rect x="28" y="34" width="272" height="224" rx="12" fill="#FFFFFF"></rect>
+          <!-- Header bar -->
+          <rect x="52" y="58" width="84" height="12" rx="4" fill="#041934"></rect>
+          <rect x="52" y="78" width="56" height="8" rx="4" fill="#E2E8F0"></rect>
+          <!-- Paid pill -->
+          <rect x="218" y="56" width="58" height="22" rx="11" fill="#C5FFC8"></rect>
+          <circle cx="231" cy="67" r="4" fill="#12883E"></circle>
+          <rect x="240" y="64" width="24" height="6" rx="3" fill="#005320"></rect>
+          <!-- Divider -->
+          <line x1="52" y1="104" x2="276" y2="104" stroke="#E2E8F0" stroke-width="1"></line>
+          <!-- Line item rows -->
+          <rect x="52" y="122" width="128" height="9" rx="4" fill="#10243E" fill-opacity="0.75"></rect>
+          <rect x="224" y="122" width="52" height="9" rx="4" fill="#041934"></rect>
+          <rect x="52" y="146" width="104" height="9" rx="4" fill="#64748B" fill-opacity="0.45"></rect>
+          <rect x="232" y="146" width="44" height="9" rx="4" fill="#041934"></rect>
+          <rect x="52" y="170" width="140" height="9" rx="4" fill="#64748B" fill-opacity="0.45"></rect>
+          <rect x="228" y="170" width="48" height="9" rx="4" fill="#041934"></rect>
+          <!-- Divider -->
+          <line x1="52" y1="196" x2="276" y2="196" stroke="#E2E8F0" stroke-width="1"></line>
+          <!-- Signature curve -->
+          <path d="M56 232C64 218 72 215 76 227C79 235 86 220 92 222C97 224 102 229 112 223" stroke="#0067D6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <!-- Total box -->
+          <rect x="206" y="214" width="70" height="20" rx="6" fill="#F5F8FC" stroke="#E2E8F0" stroke-width="1"></rect>
+          <rect x="218" y="221" width="46" height="6" rx="3" fill="#0067D6"></rect>
+        </svg>
+      </div>
+
+      <!-- Desktop Footer Note -->
+      <p class="hidden lg:block font-label text-label-md text-dark-on-surface-variant">
+        Trusted by over 12,000 independent studios and small businesses.
+      </p>
+    </aside>
+
+    <!-- Right Panel: White Form -->
+    <main class="flex-1 bg-white flex items-center justify-center px-page-margin-mobile py-xl lg:p-2xl">
+      <div class="w-full max-w-md flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-headline text-headline-lg text-midnight-navy">Welcome back</h1>
+          <p class="font-body text-body-md text-slate">
+            Log in to your InvoiceFlow workspace to manage drafts and track payments.
+          </p>
+        </div>
+
+        <form id="login-form" novalidate class="flex flex-col gap-md">
+          <!-- Email Field (with inline error state example) -->
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+            <span class="font-label text-label-md text-midnight-navy" data-design-text-token="label-md">Email address</span>
+            <input id="login-email" type="email" value="elena@northstardesign" placeholder="you@company.com" inputmode="email" autocomplete="email" aria-invalid="true" aria-describedby="login-email-error" class="w-full px-3 py-2 rounded bg-white text-body-md text-dark-navy placeholder:text-slate/70 border border-light-error focus:border-light-error focus:outline-none focus:ring-2 focus:ring-light-error/20 transition-colors duration-state-change ease-state-change">
+            <span id="login-email-error" role="alert" class="font-label text-label-sm text-light-error flex items-center gap-xs" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+              <span>Enter a valid email address (e.g. elena@northstardesign.co)</span>
+            </span>
+          </label>
+
+          <!-- Password Field -->
+          <div class="flex flex-col gap-xs w-full">
+            <div class="flex items-center justify-between">
+              <label for="login-password" class="font-label text-label-md text-midnight-navy" data-design-text-token="label-md">Password</label>
+              <a href="#forgot-password" class="font-label text-label-sm text-electric-blue hover:text-bright-blue transition-colors duration-state-change">Forgot password?</a>
+            </div>
+            <div class="relative flex items-center">
+              <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" class="w-full pl-3 pr-10 py-2 rounded bg-white text-body-md text-dark-navy placeholder:text-slate/70 border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20 transition-colors duration-state-change ease-state-change">
+              <button id="toggle-login-password" type="button" aria-label="Show password" class="absolute right-2.5 text-slate hover:text-midnight-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <span id="login-password-error" role="alert" class="hidden font-label text-label-sm text-light-error flex items-center gap-xs" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+              <span>Password must be at least 8 characters</span>
+            </span>
+          </div>
+
+          <!-- Submit Button -->
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center px-md py-sm rounded bg-electric-blue text-white hover:bg-bright-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shadow-sm mt-xs">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Log in</span>
+          </button>
+        </form>
+
+        <p class="font-body text-body-md text-slate text-center pt-sm border-t border-light-slate">
+          Don&#39;t have an account?
+          <a href="../auth-signup/InvoiceFlowSignup.html" class="font-label text-label-lg text-electric-blue hover:text-bright-blue transition-colors duration-state-change">Sign up free</a>
+        </p>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('login-form');
+      const emailInput = document.getElementById('login-email');
+      const emailError = document.getElementById('login-email-error');
+      const passwordInput = document.getElementById('login-password');
+      const passwordError = document.getElementById('login-password-error');
+      const toggleBtn = document.getElementById('toggle-login-password');
+
+      if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', function () {
+          const isHidden = passwordInput.type === 'password';
+          passwordInput.type = isHidden ? 'text' : 'password';
+          toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+          toggleBtn.querySelector('span').textContent = isHidden ? 'visibility_off' : 'visibility';
+        });
+      }
+
+      if (emailInput && emailError) {
+        emailInput.addEventListener('input', function () {
+          const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+          emailError.classList.toggle('hidden', valid);
+          emailInput.setAttribute('aria-invalid', String(!valid));
+          emailInput.classList.toggle('border-light-error', !valid);
+          emailInput.classList.toggle('border-light-slate', valid);
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+          const passValid = passwordInput.value.length >= 8;
+          emailError.classList.toggle('hidden', emailValid);
+          emailInput.setAttribute('aria-invalid', String(!emailValid));
+          passwordError.classList.toggle('hidden', passValid);
+          passwordInput.setAttribute('aria-invalid', String(!passValid));
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

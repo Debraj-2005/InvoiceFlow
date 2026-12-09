@@ -1,0 +1,508 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace (Mobile) — InvoiceFlow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#041934',
+        'electric-blue': '#0067D6',
+        'bright-blue': '#0077ED',
+        'cyan': '#12B8F4',
+        'cool-white': '#F5F8FC',
+        'white': '#FFFFFF',
+        'dark-navy': '#10243E',
+        'slate': '#64748B',
+        'light-slate': '#E2E8F0',
+        'deep-navy': '#071426',
+        'success': '#12883E',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#005320',
+        'draft-container': '#EEF1F5',
+        'on-draft-container': '#475569',
+        'light-primary': '#0067D6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#0077ED',
+        'light-primary-container': '#D7E2FF',
+        'light-on-primary-container': '#004492',
+        'light-secondary': '#041934',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#12B8F4',
+        'light-on-tertiary': '#041934',
+        'light-tertiary-container': '#E3F3FF',
+        'light-on-tertiary-container': '#004C68',
+        'light-background': '#F5F8FC',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#F5F8FC',
+        'light-on-surface': '#10243E',
+        'light-on-surface-variant': '#64748B',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'dark-primary': '#498FFF',
+        'dark-on-primary': '#001A40',
+        'dark-primary-container': '#004492',
+        'dark-on-primary-container': '#D7E2FF',
+        'dark-background': '#071426',
+        'dark-surface': '#041934',
+        'dark-surface-subtle': '#071426',
+        'dark-on-surface': '#F5F8FC',
+        'dark-on-surface-variant': '#9AACCE',
+        'dark-outline': '#1E314D',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-cool-white text-dark-navy font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Slide-in Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-deep-navy/60"></div>
+
+    <!-- Slide-in Midnight Navy Sidebar Drawer -->
+    <aside id="workspace-sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-midnight-navy text-dark-on-surface border-r border-dark-outline flex flex-col justify-between transform -translate-x-full transition-transform duration-surface-enter ease-surface-enter" aria-label="Workspace navigation drawer">
+      <div class="flex flex-col gap-md p-md overflow-y-auto">
+        <div class="flex items-center justify-between gap-sm">
+          <a href="../landing/InvoiceFlowLanding.html" class="inline-flex items-center gap-sm rounded">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="4" y="3" width="20" height="26" rx="4" fill="#071426" stroke="#1E314D" stroke-width="1.5"></rect>
+              <path d="M9 10H19" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M9 15H15" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M12 22C15.5 22 19.5 19.5 22.5 13.5" stroke="#498FFF" stroke-width="3" stroke-linecap="round"></path>
+              <path d="M18.5 13.5H23V18" stroke="#498FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span class="font-headline text-title-md tracking-tight">
+              <span class="text-white">Invoice</span><span class="text-dark-primary">Flow</span>
+            </span>
+          </a>
+
+          <button id="sidebar-close" type="button" aria-label="Close sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-dark-on-surface-variant hover:text-white hover:bg-deep-navy">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <button type="button" class="w-full inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-electric-blue text-white hover:bg-bright-blue font-label text-label-lg shadow-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span>New invoice</span>
+        </button>
+
+        <div class="flex flex-col gap-xs pt-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant uppercase px-xs">Recent invoices</span>
+          <nav class="flex flex-col gap-xs" aria-label="Past invoices">
+            <button type="button" class="w-full text-left p-sm rounded bg-deep-navy border border-dark-outline flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-mono text-mono-md text-white tabular-nums">INV-1043</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-draft-container text-on-draft-container font-label text-label-sm">Draft</span>
+              </div>
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-body text-body-md text-dark-on-surface-variant truncate">Acme Studio LLC</span>
+                <span class="font-mono text-mono-md text-white tabular-nums">$2,450.00</span>
+              </div>
+            </button>
+
+            <button type="button" class="w-full text-left p-sm rounded hover:bg-deep-navy/70 flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-mono text-mono-md text-white tabular-nums">INV-1042</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Paid</span>
+              </div>
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-body text-body-md text-dark-on-surface-variant truncate">Linear Labs Inc.</span>
+                <span class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">$4,850.00</span>
+              </div>
+            </button>
+
+            <button type="button" class="w-full text-left p-sm rounded hover:bg-deep-navy/70 flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-mono text-mono-md text-white tabular-nums">INV-1041</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Published</span>
+              </div>
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-body text-body-md text-dark-on-surface-variant truncate">Brightpath Co.</span>
+                <span class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">$1,920.00</span>
+              </div>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Account Footer -->
+      <div class="p-md border-t border-dark-outline bg-deep-navy/60 flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-electric-blue text-white flex items-center justify-center shrink-0 font-label text-label-md">EV</div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-xs">
+              <span class="font-label text-label-md text-white truncate">Elena Vance</span>
+              <span class="inline-flex items-center px-1.5 py-0.5 rounded-sm bg-deep-navy text-dark-on-surface border border-dark-outline font-label text-label-sm">Free</span>
+            </div>
+            <a href="../account-mobile/InvoiceFlowAccountMobile.html" class="font-label text-label-sm text-dark-primary hover:text-white">Account</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Bar -->
+    <header class="sticky top-0 z-20 bg-white border-b border-light-slate px-page-margin-mobile py-sm flex flex-col gap-sm">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm">
+          <button id="sidebar-open" type="button" aria-label="Open menu" class="inline-flex items-center justify-center w-9 h-9 rounded bg-white text-midnight-navy border border-light-slate hover:bg-cool-white shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-label text-label-sm text-slate">1 of 2 free invoices used</span>
+        </div>
+
+        <div class="flex items-center gap-xs shrink-0">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-md py-sm rounded bg-white text-electric-blue border border-electric-blue font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">Save</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-electric-blue text-white font-label text-label-md shadow-sm shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-md">PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented Edit / Preview Tabs -->
+      <div class="grid grid-cols-2 rounded bg-cool-white p-xs border border-light-slate" role="tablist" aria-label="Workspace view">
+        <button id="tab-edit" type="button" role="tab" aria-selected="true" class="py-1.5 rounded-sm bg-white text-midnight-navy shadow-sm font-label text-label-md text-center">Edit</button>
+        <button id="tab-preview" type="button" role="tab" aria-selected="false" class="py-1.5 rounded-sm text-on-draft-container font-label text-label-md text-center">Preview</button>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 p-page-margin-mobile flex flex-col gap-md">
+
+      <!-- Edit Tab Panel -->
+      <section id="panel-edit" class="bg-white rounded-md border border-light-slate p-md shadow-sm flex flex-col gap-lg" aria-label="Invoice editor">
+        <div class="flex items-center justify-between gap-sm pb-sm border-b border-light-slate">
+          <h1 class="font-headline text-title-lg text-midnight-navy">INV-1043</h1>
+          <select id="field-status" aria-label="Invoice status" class="px-3 py-1.5 rounded bg-white text-label-md text-midnight-navy border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20">
+            <option value="Draft" selected>Draft</option>
+            <option value="Published">Published</option>
+            <option value="Paid">Paid</option>
+          </select>
+        </div>
+
+        <!-- Template Selector -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-midnight-navy">Template</span>
+          <div class="grid grid-cols-2 gap-sm">
+            <button type="button" class="text-left p-sm rounded bg-white border-2 border-electric-blue flex flex-col gap-xs">
+              <div class="w-full h-10 rounded-sm bg-cool-white border border-light-slate p-xs flex flex-col justify-between">
+                <div class="w-8 h-1.5 rounded-full bg-midnight-navy"></div>
+                <div class="w-2/3 h-1 rounded-full bg-light-slate"></div>
+              </div>
+              <span class="font-label text-label-sm text-midnight-navy">Classic</span>
+            </button>
+
+            <button type="button" class="text-left p-sm rounded bg-white border border-light-slate flex flex-col gap-xs">
+              <div class="w-full h-10 rounded-sm bg-cool-white border border-light-slate p-xs flex flex-col justify-between">
+                <div class="w-10 h-1.5 rounded-full bg-electric-blue"></div>
+                <div class="w-3/4 h-1 rounded-full bg-light-slate"></div>
+              </div>
+              <span class="font-label text-label-sm text-midnight-navy">Minimal</span>
+            </button>
+
+            <div class="p-sm rounded bg-cool-white border border-light-slate flex flex-col gap-xs">
+              <div class="relative w-full h-10 rounded-sm bg-white border border-light-slate p-xs flex flex-col justify-between">
+                <div class="w-full h-1.5 rounded-sm bg-midnight-navy opacity-25"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-sm bg-midnight-navy text-white font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock</span>
+                    <span>Pro</span>
+                  </span>
+                </div>
+              </div>
+              <span class="font-label text-label-sm text-on-draft-container">Executive</span>
+            </div>
+
+            <div class="p-sm rounded bg-cool-white border border-light-slate flex flex-col gap-xs">
+              <div class="relative w-full h-10 rounded-sm bg-white border border-light-slate p-xs flex flex-col justify-between">
+                <div class="w-6 h-1.5 rounded-full bg-electric-blue opacity-25"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-sm bg-midnight-navy text-white font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock</span>
+                    <span>Pro</span>
+                  </span>
+                </div>
+              </div>
+              <span class="font-label text-label-sm text-on-draft-container">Studio</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Client Fields -->
+        <div class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-midnight-navy">Client name</span>
+            <input id="field-client-name" type="text" value="Acme Studio LLC" class="w-full px-3 py-2 rounded bg-white text-body-md text-dark-navy border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-midnight-navy">Client email</span>
+            <input id="field-client-email" type="email" value="accounts@acmestudio.com" class="w-full px-3 py-2 rounded bg-white text-body-md text-dark-navy border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-midnight-navy">Client address</span>
+            <input id="field-client-address" type="text" value="548 Market St, San Francisco, CA" class="w-full px-3 py-2 rounded bg-white text-body-md text-dark-navy border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20">
+          </label>
+        </div>
+
+        <!-- Dates & Currency -->
+        <div class="grid grid-cols-2 gap-sm">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-midnight-navy">Issue date</span>
+            <input type="date" value="2026-12-07" class="w-full px-3 py-2 rounded bg-white text-body-md text-dark-navy border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-midnight-navy">Due date</span>
+            <input type="date" value="2026-12-21" class="w-full px-3 py-2 rounded bg-white text-body-md text-dark-navy border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20">
+          </label>
+
+          <label class="col-span-2 flex flex-col gap-xs">
+            <span class="font-label text-label-md text-midnight-navy">Currency</span>
+            <select class="w-full px-3 py-2 rounded bg-white text-body-md text-dark-navy border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20">
+              <option value="$" selected>USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Stacked Line Item Cards -->
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-midnight-navy">Line items</span>
+            <button id="add-card-btn" type="button" class="inline-flex items-center gap-xs font-label text-label-md text-electric-blue">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+              <span>Add item</span>
+            </button>
+          </div>
+
+          <div id="mobile-line-items" class="flex flex-col gap-sm">
+            <!-- Stacked Card 1 -->
+            <div class="rounded bg-cool-white border border-light-slate p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <input type="text" value="Product UI Audit &amp; Wireframes" aria-label="Item description" class="flex-1 px-2.5 py-2 rounded bg-white text-body-md text-dark-navy border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20">
+                <button type="button" aria-label="Remove item" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-draft-container hover:text-light-error">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-sm">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-draft-container">Qty</span>
+                  <input type="number" value="1" min="1" class="w-full px-2.5 py-1.5 rounded bg-white text-body-md text-dark-navy border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20 tabular-nums">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-draft-container">Rate ($)</span>
+                  <input type="number" value="1650" min="0" class="w-full px-2.5 py-1.5 rounded bg-white text-body-md text-dark-navy border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20 tabular-nums">
+                </label>
+              </div>
+            </div>
+
+            <!-- Stacked Card 2 -->
+            <div class="rounded bg-cool-white border border-light-slate p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <input type="text" value="Design System Handoff" aria-label="Item description" class="flex-1 px-2.5 py-2 rounded bg-white text-body-md text-dark-navy border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20">
+                <button type="button" aria-label="Remove item" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-draft-container hover:text-light-error">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-sm">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-draft-container">Qty</span>
+                  <input type="number" value="8" min="1" class="w-full px-2.5 py-1.5 rounded bg-white text-body-md text-dark-navy border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20 tabular-nums">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-draft-container">Rate ($)</span>
+                  <input type="number" value="100" min="0" class="w-full px-2.5 py-1.5 rounded bg-white text-body-md text-dark-navy border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20 tabular-nums">
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notes with Cyan AI Button -->
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between gap-sm">
+            <label for="mobile-notes" class="font-label text-label-md text-midnight-navy">Notes</label>
+            <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan text-midnight-navy font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span>
+              <span>Write with AI</span>
+            </button>
+          </div>
+          <textarea id="mobile-notes" rows="3" class="w-full px-3 py-2 rounded bg-white text-body-md text-dark-navy border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20">Thank you for your business. Please remit payment within 14 days.</textarea>
+        </div>
+
+        <!-- Signature Tabs -->
+        <div class="flex flex-col gap-sm pt-sm border-t border-light-slate">
+          <span class="font-label text-label-md text-midnight-navy">Signature</span>
+          <div class="grid grid-cols-3 rounded bg-cool-white p-xs border border-light-slate">
+            <button type="button" class="py-1 rounded-sm bg-white text-midnight-navy shadow-sm font-label text-label-sm text-center">Typed</button>
+            <button type="button" class="py-1 rounded-sm text-on-draft-container font-label text-label-sm text-center">Draw</button>
+            <button type="button" class="py-1 rounded-sm text-on-draft-container font-label text-label-sm inline-flex items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lock</span>
+              <span>Upload</span>
+            </button>
+          </div>
+          <input type="text" value="Elena Vance" aria-label="Typed signature" class="w-full px-3 py-2 rounded bg-white text-body-md text-dark-navy border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20">
+        </div>
+      </section>
+
+      <!-- Preview Tab Panel (hidden by default until Preview tab is tapped) -->
+      <section id="panel-preview" class="hidden bg-white rounded-md border border-light-slate p-md shadow-sm flex flex-col gap-md" aria-label="Invoice preview">
+        <div class="flex items-start justify-between gap-sm pb-md border-b border-light-slate">
+          <div>
+            <span class="font-headline text-title-md text-midnight-navy block">Northstar Design Co.</span>
+            <span class="font-body text-body-md text-slate">elena@northstardesign.co</span>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-draft-container text-on-draft-container font-label text-label-sm">Draft</span>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-slate uppercase">Bill to</span>
+          <span class="font-title text-title-md text-midnight-navy">Acme Studio LLC</span>
+          <span class="font-body text-body-md text-slate">accounts@acmestudio.com</span>
+        </div>
+
+        <div class="rounded bg-cool-white border border-light-slate divide-y divide-light-slate">
+          <div class="p-sm flex items-center justify-between gap-sm">
+            <span class="font-body text-body-md text-dark-navy">Product UI Audit &amp; Wireframes (x1)</span>
+            <span class="font-mono text-mono-md text-midnight-navy tabular-nums">$1,650.00</span>
+          </div>
+          <div class="p-sm flex items-center justify-between gap-sm">
+            <span class="font-body text-body-md text-dark-navy">Design System Handoff (x8)</span>
+            <span class="font-mono text-mono-md text-midnight-navy tabular-nums">$800.00</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-sm border-t border-light-slate">
+          <span class="font-title text-title-md text-midnight-navy">Total</span>
+          <span class="font-headline text-headline-md text-midnight-navy tabular-nums">$2,450.00</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('workspace-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('sidebar-open');
+      const closeBtn = document.getElementById('sidebar-close');
+
+      function setSidebar(open) {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+      }
+
+      if (openBtn) openBtn.addEventListener('click', function () { setSidebar(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setSidebar(false); });
+      if (backdrop) backdrop.addEventListener('click', function () { setSidebar(false); });
+
+      const tabEdit = document.getElementById('tab-edit');
+      const tabPreview = document.getElementById('tab-preview');
+      const panelEdit = document.getElementById('panel-edit');
+      const panelPreview = document.getElementById('panel-preview');
+
+      function showPreview(isPreview) {
+        if (!panelEdit || !panelPreview || !tabEdit || !tabPreview) return;
+        panelEdit.classList.toggle('hidden', isPreview);
+        panelPreview.classList.toggle('hidden', !isPreview);
+        tabEdit.setAttribute('aria-selected', String(!isPreview));
+        tabPreview.setAttribute('aria-selected', String(isPreview));
+
+        tabEdit.classList.toggle('bg-white', !isPreview);
+        tabEdit.classList.toggle('text-midnight-navy', !isPreview);
+        tabEdit.classList.toggle('shadow-sm', !isPreview);
+        tabEdit.classList.toggle('text-on-draft-container', isPreview);
+
+        tabPreview.classList.toggle('bg-white', isPreview);
+        tabPreview.classList.toggle('text-midnight-navy', isPreview);
+        tabPreview.classList.toggle('shadow-sm', isPreview);
+        tabPreview.classList.toggle('text-on-draft-container', !isPreview);
+      }
+
+      if (tabEdit) tabEdit.addEventListener('click', function () { showPreview(false); });
+      if (tabPreview) tabPreview.addEventListener('click', function () { showPreview(true); });
+    })();
+  </script>
+
+
+</body></html>

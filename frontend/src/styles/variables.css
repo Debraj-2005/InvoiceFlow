@@ -1,0 +1,80 @@
+:root {
+  /* Brand & Core Surfaces */
+  --color-midnight-navy: #041934;
+  --color-electric-blue: #0067D6;
+  --color-bright-blue: #0077ED;
+  --color-cyan: #12B8F4;
+  --color-cool-white: #F5F8FC;
+  --color-white: #FFFFFF;
+  --color-dark-navy: #10243E;
+  --color-slate: #64748B;
+  --color-light-slate: #E2E8F0;
+  --color-deep-navy: #071426;
+
+  /* Status & Muted Text Semantics */
+  --color-success: #12883E;
+  --color-success-container: #C5FFC8;
+  --color-on-success-container: #005320;
+  --color-draft-container: #EEF1F5;
+  --color-on-draft-container: #475569;
+
+  /* Light Mode Roles (Stitch Export Wins) */
+  --color-light-primary: #0067D6;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-hover: #0077ED;
+  --color-light-primary-container: #D7E2FF;
+  --color-light-on-primary-container: #004492;
+  --color-light-secondary: #041934;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-tertiary: #12B8F4;
+  --color-light-on-tertiary: #041934;
+  --color-light-tertiary-container: #E3F3FF;
+  --color-light-on-tertiary-container: #004C68;
+  --color-light-background: #F5F8FC;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-subtle: #F5F8FC;
+  --color-light-on-surface: #10243E;
+  --color-light-on-surface-variant: #64748B;
+  --color-light-outline: #E2E8F0;
+  --color-light-outline-strong: #CBD5E1;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #410002;
+
+  /* Fixed Always-Dark Brand Surfaces (Sidebar, Auth Left Panel, Footer — not a dark mode theme) */
+  --color-brand-dark-accent: #498FFF;
+  --color-brand-dark-text: #F5F8FC;
+  --color-brand-dark-muted: #9AACCE;
+  --color-brand-dark-border: #1E314D;
+
+  /* Dark Mode Theme Tokens — UNUSED (dark mode is not built) */
+
+  /* Spacing & Fluid Layout Tokens */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-page-x: clamp(16px, 4vw, 32px);
+  --space-auth-panel-x: clamp(16px, 4vw, 48px);
+  --space-auth-panel-y: clamp(16px, 4vw, 48px);
+  --auth-form-max-width: min(100%, 448px);
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --shadow-ambient: 0 1px 3px rgba(4, 25, 52, 0.06), 0 4px 12px rgba(4, 25, 52, 0.04);
+
+  /* Motion */
+  --duration-state: 120ms;
+  --duration-enter: 200ms;
+  --duration-exit: 150ms;
+  --ease-state: ease-out;
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+}
