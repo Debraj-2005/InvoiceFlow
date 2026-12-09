@@ -255,7 +255,7 @@ export default function Account() {
         activeRoute="account"
       />
 
-      <div className="flex flex-col min-w-0">
+      <div className="flex flex-col min-w-0 lg:col-start-2">
         {/* Sticky Top Bar */}
         <header className="sticky top-0 z-20 bg-white border-b border-light-slate px-md md:px-lg h-14 md:h-16 flex items-center justify-between gap-md">
           <div className="flex items-center gap-sm">

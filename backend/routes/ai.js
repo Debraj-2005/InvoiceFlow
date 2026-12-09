@@ -6,7 +6,7 @@ const { getEffectivePlan, getPlanRules } = require('../config/plans');
 const router = express.Router();
 
 const GEMINI_ENDPOINT =
-  'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+  'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
 
 function getTodayUtcDate() {
   return new Date().toISOString().slice(0, 10);
@@ -143,6 +143,13 @@ router.post('/note', authenticate, async (req, res, next) => {
     }
 
     if (!aiResponse.ok) {
+      const errorBody = await aiResponse.text();
+      console.error('Gemini API request failed:', {
+        status: aiResponse.status,
+        statusText: aiResponse.statusText,
+        body: errorBody.slice(0, 2000),
+      });
+
       return res.status(502).json({
         success: false,
         code: 'AI_ERROR',

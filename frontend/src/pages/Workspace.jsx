@@ -592,7 +592,7 @@ export default function Workspace() {
         activeRoute="workspace"
       />
 
-      <div className="flex flex-col min-w-0">
+      <div className="flex flex-col min-w-0 lg:col-start-2">
         {/* Sticky Top Bar (hidden when printing PDF) */}
         <header className="no-print sticky top-0 z-20 bg-white border-b border-light-slate px-md md:px-lg py-sm flex flex-col gap-sm">
           <div className="flex items-center justify-between gap-sm min-h-10">

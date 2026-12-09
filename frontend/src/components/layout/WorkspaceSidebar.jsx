@@ -41,7 +41,7 @@ export default function WorkspaceSidebar({
 
       <aside
         aria-label="Workspace navigation"
-        className={`no-print fixed inset-y-0 left-0 z-40 w-[min(85vw,288px)] lg:w-64 bg-midnight-navy text-brand-dark-text border-r border-brand-dark-border flex flex-col justify-between transform transition-transform duration-200 lg:translate-x-0 lg:static lg:min-h-dvh ${
+        className={`no-print fixed inset-y-0 left-0 z-40 w-[min(85vw,288px)] lg:w-64 bg-midnight-navy text-brand-dark-text border-r border-brand-dark-border flex flex-col justify-between transform transition-transform duration-200 lg:translate-x-0 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

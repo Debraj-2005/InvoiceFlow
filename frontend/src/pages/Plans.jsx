@@ -192,7 +192,7 @@ export default function Plans() {
         activeRoute="plans"
       />
 
-      <div className="flex flex-col min-w-0">
+      <div className="flex flex-col min-w-0 lg:col-start-2">
         {/* Sticky Top Bar */}
         <header className="sticky top-0 z-20 bg-white border-b border-light-slate px-md md:px-lg min-h-14 md:min-h-16 py-xs flex flex-wrap items-center justify-between gap-sm">
           <div className="flex items-center gap-sm">
