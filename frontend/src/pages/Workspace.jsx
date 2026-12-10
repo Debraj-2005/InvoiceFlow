@@ -473,8 +473,12 @@ export default function Workspace() {
       });
       return;
     }
+    if (!activeInvoiceId) {
+      setSaveError('Save this invoice before downloading its PDF.');
+      return;
+    }
     window.print();
-  }, [previewLockedTemplate, triggerPlanPrompt]);
+  }, [activeInvoiceId, previewLockedTemplate, triggerPlanPrompt]);
 
   const previewInvoice = useMemo(() => {
     if (previewLockedTemplate) {
@@ -637,7 +641,16 @@ export default function Workspace() {
               <button
                 type="button"
                 onClick={handleDownloadPdf}
-                disabled={editorLoading || Boolean(editorLoadError)}
+                disabled={
+                  editorLoading ||
+                  Boolean(editorLoadError) ||
+                  (!activeInvoiceId && !previewLockedTemplate)
+                }
+                title={
+                  !activeInvoiceId && !previewLockedTemplate
+                    ? 'Save this invoice before downloading its PDF.'
+                    : undefined
+                }
                 className="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-electric-blue text-white hover:bg-bright-blue disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors shadow-sm font-label text-label-md sm:text-label-lg"
               >
                 <Download className="w-4 h-4 sm:w-[18px] sm:h-[18px]" aria-hidden="true" />
@@ -646,6 +659,15 @@ export default function Workspace() {
               </button>
             </div>
           </div>
+
+          {!activeInvoiceId &&
+            !previewLockedTemplate &&
+            !editorLoading &&
+            !editorLoadError && (
+              <p className="text-right font-body text-body-sm text-slate">
+                Save this invoice before downloading its PDF.
+              </p>
+            )}
 
           {/* Mobile Edit / Preview Segmented Tabs */}
           <div
