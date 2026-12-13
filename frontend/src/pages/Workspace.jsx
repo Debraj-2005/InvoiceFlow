@@ -110,6 +110,7 @@ export default function Workspace() {
   const [signatureProfileError, setSignatureProfileError] = useState('');
 
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
 
@@ -447,15 +448,26 @@ export default function Workspace() {
     [activeInvoiceId]
   );
 
+  const handleRequestDelete = useCallback((invoice) => {
+    if (!invoice?._id) return;
+    setDeleteTarget({ id: invoice._id, invoiceNo: invoice.invoiceNo });
+    setDeleteError('');
+    setDeleteOpen(true);
+  }, []);
+
   const handleConfirmDelete = useCallback(async () => {
-    if (!activeInvoiceId) return;
+    if (!deleteTarget?.id) return;
+    const invoiceId = deleteTarget.id;
     setDeleting(true);
     setDeleteError('');
     try {
-      await api.delete(`/api/invoices/${activeInvoiceId}`);
-      setInvoices((prev) => prev.filter((inv) => inv._id !== activeInvoiceId));
+      await api.delete('/api/invoices/' + invoiceId);
+      setInvoices((prev) => prev.filter((inv) => inv._id !== invoiceId));
       setDeleteOpen(false);
-      handleNewInvoice();
+      setDeleteTarget(null);
+      if (invoiceId === activeInvoiceId) {
+        handleNewInvoice();
+      }
     } catch (error) {
       setDeleteError(
         error.response?.data?.message || 'Could not delete invoice. Please try again.'
@@ -463,7 +475,7 @@ export default function Workspace() {
     } finally {
       setDeleting(false);
     }
-  }, [activeInvoiceId, handleNewInvoice]);
+  }, [activeInvoiceId, deleteTarget, handleNewInvoice]);
 
   const handleDownloadPdf = useCallback(() => {
     if (previewLockedTemplate) {
@@ -589,6 +601,7 @@ export default function Workspace() {
         onRetry={fetchInvoices}
         activeInvoiceId={activeInvoiceId}
         onSelectInvoice={handleSelectInvoice}
+        onDeleteInvoice={handleRequestDelete}
         onNewInvoice={handleNewInvoice}
         onStatusChange={handleStatusChange}
         user={user}
@@ -727,7 +740,10 @@ export default function Workspace() {
                 invoiceNo={activeInvoiceNo}
                 onRequestDelete={() => {
                   setDeleteError('');
-                  setDeleteOpen(true);
+                  handleRequestDelete({
+                    _id: activeInvoiceId,
+                    invoiceNo: activeInvoiceNo,
+                  });
                 }}
                 allowedSignatureTypes={allowedSignatureTypes}
                 templates={templatesList}
@@ -770,10 +786,13 @@ export default function Workspace() {
 
       <DeleteInvoiceModal
         isOpen={deleteOpen}
-        invoiceNo={activeInvoiceNo}
+        invoiceNo={deleteTarget?.invoiceNo || activeInvoiceNo}
         deleting={deleting}
         error={deleteError}
-        onCancel={() => setDeleteOpen(false)}
+        onCancel={() => {
+          setDeleteOpen(false);
+          setDeleteTarget(null);
+        }}
         onConfirm={handleConfirmDelete}
       />
     </div>

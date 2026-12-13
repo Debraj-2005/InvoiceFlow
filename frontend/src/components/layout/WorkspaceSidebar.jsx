@@ -1,5 +1,6 @@
-import { AlertCircle, LogOut, Plus, ReceiptText, X } from 'lucide-react';
+import { AlertCircle, LogOut, Plus, ReceiptText, Trash2, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import BrandLogo from '../ui/BrandLogo';
 import { formatCurrency, getInitials } from '../../utils/format';
 
@@ -8,6 +9,14 @@ const STATUS_BADGE_CLASSES = {
   published: 'bg-light-primary-container text-light-on-primary-container',
   paid: 'bg-success-container text-on-success-container',
 };
+
+const TEMPLATE_CATEGORIES = [
+  { id: 'freelancer', label: 'Freelancer' },
+  { id: 'retail', label: 'Retail' },
+  { id: 'agency', label: 'Agency' },
+  { id: 'consulting', label: 'Consulting' },
+  { id: 'general-services', label: 'General Services' },
+];
 
 export default function WorkspaceSidebar({
   isOpen,
@@ -18,16 +27,24 @@ export default function WorkspaceSidebar({
   onRetry,
   activeInvoiceId,
   onSelectInvoice,
+  onDeleteInvoice,
   onNewInvoice,
   onStatusChange,
   user,
   onLogout,
   activeRoute = 'workspace',
 }) {
+  const [templateFilter, setTemplateFilter] = useState('all');
   const initials = getInitials(user?.name);
   const planLabel = user?.plan
     ? user.plan.charAt(0).toUpperCase() + user.plan.slice(1)
     : 'Free';
+  const filteredInvoices =
+    templateFilter === 'all'
+      ? invoices
+      : invoices.filter((invoice) => (invoice.template || 'freelancer') === templateFilter);
+  const getTemplateLabel = (templateId) =>
+    TEMPLATE_CATEGORIES.find((template) => template.id === templateId)?.label || 'Freelancer';
 
   return (
     <>
@@ -73,8 +90,29 @@ export default function WorkspaceSidebar({
 
           <div className="flex flex-col gap-xs pt-xs">
             <span className="font-label text-label-sm text-brand-dark-muted uppercase px-xs">
-              Recent invoices
+              Invoice history
             </span>
+
+            {!loading && !error && invoices.length > 0 && (
+              <label className="flex flex-col gap-xs px-xs">
+                <span className="font-label text-label-sm text-brand-dark-muted">
+                  Template category
+                </span>
+                <select
+                  value={templateFilter}
+                  onChange={(event) => setTemplateFilter(event.target.value)}
+                  aria-label="Filter invoices by template category"
+                  className="w-full px-2.5 py-2 rounded bg-deep-navy text-white border border-brand-dark-border font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-brand-dark-accent"
+                >
+                  <option value="all">All categories</option>
+                  {TEMPLATE_CATEGORIES.map((template) => (
+                    <option key={template.id} value={template.id}>
+                      {template.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
 
             {loading ? (
               <div className="flex flex-col gap-xs" aria-label="Loading invoices">
@@ -126,7 +164,11 @@ export default function WorkspaceSidebar({
               </div>
             ) : (
               <nav className="flex flex-col gap-xs" aria-label="Past invoices">
-                {invoices.map((inv) => {
+                {filteredInvoices.length === 0 ? (
+                  <p className="p-sm rounded bg-deep-navy/40 border border-brand-dark-border font-body text-body-md text-brand-dark-muted">
+                    No invoices use this template category yet.
+                  </p>
+                ) : filteredInvoices.map((inv) => {
                   const isActive = inv._id === activeInvoiceId;
                   const statusStyle =
                     STATUS_BADGE_CLASSES[inv.status] || STATUS_BADGE_CLASSES.draft;
@@ -176,13 +218,27 @@ export default function WorkspaceSidebar({
                           {inv.client?.name || 'Unnamed client'}
                         </span>
                         <span
-                          className={`font-mono text-mono-md tabular-nums shrink-0 ${
-                            isActive ? 'text-white' : 'text-brand-dark-muted'
-                          }`}
+                          className={isActive ? 'font-mono text-mono-md tabular-nums shrink-0 text-white' : 'font-mono text-mono-md tabular-nums shrink-0 text-brand-dark-muted'}
                         >
                           {formatCurrency(inv.total, inv.currency)}
                         </span>
                       </button>
+                      <div className="flex items-center justify-between gap-xs">
+                        <span className="inline-flex w-fit px-2 py-0.5 rounded-full bg-deep-navy text-brand-dark-accent font-label text-label-sm">
+                          {getTemplateLabel(inv.template || 'freelancer')} template
+                        </span>
+                        {onDeleteInvoice && (
+                          <button
+                            type="button"
+                            onClick={() => onDeleteInvoice(inv)}
+                            title={'Delete invoice ' + inv.invoiceNo}
+                            aria-label={'Delete invoice ' + inv.invoiceNo}
+                            className="inline-flex items-center justify-center w-8 h-8 rounded text-brand-dark-muted hover:text-white hover:bg-light-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark-accent shrink-0"
+                          >
+                            <Trash2 className="w-4 h-4" aria-hidden="true" />
+                          </button>
+                        )}
+                      </div>
                     </div>
                   );
                 })}
