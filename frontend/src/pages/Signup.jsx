@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { AlertCircle, Eye, EyeOff } from 'lucide-react';
 import AuthBrandPanel from '../components/layout/AuthBrandPanel';
@@ -21,7 +21,7 @@ const COUNTRY_OPTIONS = [
 ];
 
 export default function Signup() {
-  const { isAuthenticated, loading, signup } = useAuth();
+  const { isAuthenticated, loading, signup, verifyOtp, resendOtp } = useAuth();
   const navigate = useNavigate();
 
   const [name, setName] = useState('');
@@ -31,7 +31,21 @@ export default function Signup() {
   const [showPassword, setShowPassword] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
   const [serverError, setServerError] = useState('');
+  const [notice, setNotice] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [otpSent, setOtpSent] = useState(false);
+  const [otp, setOtp] = useState('');
+  const [verifying, setVerifying] = useState(false);
+  const [resending, setResending] = useState(false);
+  const [resendCountdown, setResendCountdown] = useState(0);
+
+  useEffect(() => {
+    if (!otpSent || resendCountdown <= 0) return undefined;
+    const timer = window.setTimeout(() => {
+      setResendCountdown((remaining) => Math.max(0, remaining - 1));
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [otpSent, resendCountdown]);
 
   if (!loading && isAuthenticated) {
     return <Navigate to="/app" replace />;
@@ -45,8 +59,8 @@ export default function Signup() {
     if (!EMAIL_REGEX.test(email.trim())) {
       errors.email = 'Enter a valid email address';
     }
-    if (password.length < 8) {
-      errors.password = 'Password must be at least 8 characters';
+    if (password.length < 6) {
+      errors.password = 'Password must be at least 6 characters';
     }
     if (!country) {
       errors.country = 'Select your country';
@@ -57,6 +71,7 @@ export default function Signup() {
   async function handleSubmit(event) {
     event.preventDefault();
     setServerError('');
+    setNotice('');
 
     const errors = validate();
     setFieldErrors(errors);
@@ -66,13 +81,16 @@ export default function Signup() {
 
     setSubmitting(true);
     try {
-      await signup({
+      const result = await signup({
         name: name.trim(),
         email: email.trim(),
         password,
         country,
       });
-      navigate('/app', { replace: true });
+      setEmail(result.email || email.trim());
+      setOtpSent(true);
+      setResendCountdown(60);
+      setNotice('A verification code has been sent to your email.');
     } catch (error) {
       if (!error.response) {
         setServerError(
@@ -88,6 +106,45 @@ export default function Signup() {
     }
   }
 
+  async function handleVerifyOtp(event) {
+    event.preventDefault();
+    setServerError('');
+    setNotice('');
+    if (!/^\d{6}$/.test(otp)) {
+      setServerError('Enter the 6-digit code from your email.');
+      return;
+    }
+    setVerifying(true);
+    try {
+      await verifyOtp({ email: email.trim(), otp });
+      navigate('/app', { replace: true });
+    } catch (error) {
+      setServerError(
+        error.response?.data?.message || 'We could not verify that code. Please try again.'
+      );
+    } finally {
+      setVerifying(false);
+    }
+  }
+
+  async function handleResendOtp() {
+    setServerError('');
+    setNotice('');
+    setResending(true);
+    try {
+      await resendOtp({ email: email.trim() });
+      setOtp('');
+      setResendCountdown(60);
+      setNotice('A new code has been sent to your email.');
+    } catch (error) {
+      setServerError(
+        error.response?.data?.message || 'We could not resend the code. Please try again.'
+      );
+    } finally {
+      setResending(false);
+    }
+  }
+
   return (
     <div className="auth-split-layout bg-white text-dark-navy font-body">
       <AuthBrandPanel
@@ -100,10 +157,12 @@ export default function Signup() {
         <div className="auth-form-container flex flex-col gap-lg">
           <div className="flex flex-col gap-xs">
             <h1 className="font-headline text-headline-lg text-midnight-navy">
-              Create your free account
+              {otpSent ? 'Verify your email' : 'Create your free account'}
             </h1>
             <p className="font-body text-body-md text-slate">
-              Set up your business profile in seconds and start billing clients.
+              {otpSent
+                ? 'Enter the 6-digit code sent to your inbox.'
+                : 'Set up your business profile in seconds and start billing clients.'}
             </p>
           </div>
 
@@ -117,7 +176,17 @@ export default function Signup() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-md">
+          {notice && (
+            <div
+              role="status"
+              className="rounded border border-emerald-200 bg-emerald-50 p-sm font-label text-label-sm text-emerald-800"
+            >
+              {notice}
+            </div>
+          )}
+
+          {!otpSent ? (
+            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-md">
             <label className="flex flex-col gap-xs w-full">
               <span className="font-label text-label-md text-midnight-navy">Full name</span>
               <input
@@ -203,8 +272,9 @@ export default function Signup() {
                       setFieldErrors((prev) => ({ ...prev, password: '' }));
                     }
                   }}
-                  placeholder="At least 8 characters"
+                  placeholder="At least 6 characters"
                   autoComplete="new-password"
+                  minLength={6}
                   aria-invalid={Boolean(fieldErrors.password)}
                   aria-describedby={
                     fieldErrors.password ? 'signup-password-error' : undefined
@@ -265,6 +335,53 @@ export default function Signup() {
               </span>
             </button>
           </form>
+          ) : (
+            <form onSubmit={handleVerifyOtp} noValidate className="flex flex-col gap-md">
+              <div className="flex flex-col gap-xs">
+                <p className="font-body text-body-md text-slate">
+                  We sent a code to <strong>{email}</strong>. It expires in 10 minutes.
+                </p>
+              </div>
+              <label htmlFor="signup-otp" className="flex flex-col gap-xs w-full">
+                <span className="font-label text-label-md text-midnight-navy">Verification code</span>
+                <input
+                  id="signup-otp"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  value={otp}
+                  onChange={(event) => setOtp(event.target.value.replace(/\D/g, '').slice(0, 6))}
+                  placeholder="000000"
+                  aria-label="6-digit verification code"
+                  className="w-full px-3 py-3 rounded bg-white text-center text-2xl tracking-[0.5em] text-dark-navy placeholder:text-slate border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20"
+                />
+              </label>
+              <button
+                type="submit"
+                disabled={verifying || otp.length !== 6}
+                className="w-full inline-flex items-center justify-center px-md py-sm rounded bg-electric-blue text-white hover:bg-bright-blue disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue focus-visible:ring-offset-2 transition-colors shadow-sm"
+              >
+                <span className="font-label text-label-lg">{verifying ? 'Verifying...' : 'Verify email'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleResendOtp}
+                disabled={resending || resendCountdown > 0}
+                className="font-label text-label-md text-electric-blue hover:text-bright-blue disabled:text-slate disabled:cursor-not-allowed"
+              >
+                {resending ? 'Sending code...' : resendCountdown > 0 ? `Resend code in ${resendCountdown}s` : 'Resend code'}
+              </button>
+              <button
+                type="button"
+                onClick={() => { setOtpSent(false); setOtp(''); setServerError(''); setNotice(''); }}
+                className="font-body text-body-sm text-slate hover:text-midnight-navy"
+              >
+                Use a different email address
+              </button>
+            </form>
+          )}
 
           <p className="font-body text-body-md text-slate text-center pt-sm border-t border-light-slate">
             Already have an account?{' '}

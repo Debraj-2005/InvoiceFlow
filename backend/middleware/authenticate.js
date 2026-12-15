@@ -29,7 +29,9 @@ async function authenticate(req, res, next) {
       return next(createError(401, 'UNAUTHORIZED', 'Invalid or expired token'));
     }
 
-    const user = await User.findById(decoded.userId).select('-passwordHash');
+    const user = await User.findById(decoded.userId).select(
+      '-password -passwordHash -verificationToken -verificationTokenExpires -resetPasswordToken -resetPasswordExpires -verificationLastSentAt -resetPasswordLastSentAt'
+    );
     if (!user) {
       return next(createError(401, 'UNAUTHORIZED', 'Invalid or expired token'));
     }

@@ -73,11 +73,21 @@ export function AuthProvider({ children }) {
       password,
       country,
     });
-    const { token: newToken, user: createdUser } = response.data;
+    return response.data;
+  }, []);
+
+  const verifyOtp = useCallback(async ({ email, otp }) => {
+    const response = await api.post('/api/auth/verify-otp', { email, otp });
+    const { token: newToken, user: verifiedUser } = response.data;
     localStorage.setItem(TOKEN_STORAGE_KEY, newToken);
     setToken(newToken);
-    setUser(createdUser);
-    return createdUser;
+    setUser(verifiedUser);
+    return verifiedUser;
+  }, []);
+
+  const resendOtp = useCallback(async ({ email }) => {
+    const response = await api.post('/api/auth/resend-otp', { email });
+    return response.data;
   }, []);
 
   const logout = useCallback(() => {
@@ -92,6 +102,8 @@ export function AuthProvider({ children }) {
     isAuthenticated: Boolean(token && user),
     login,
     signup,
+    verifyOtp,
+    resendOtp,
     logout,
     refreshUser,
     planPrompt,

@@ -16,6 +16,7 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
   const [serverError, setServerError] = useState('');
+  const [needsVerification, setNeedsVerification] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   if (!loading && isAuthenticated) {
@@ -37,6 +38,7 @@ export default function Login() {
   async function handleSubmit(event) {
     event.preventDefault();
     setServerError('');
+    setNeedsVerification(false);
 
     const errors = validate();
     setFieldErrors(errors);
@@ -50,6 +52,7 @@ export default function Login() {
       const redirectTo = location.state?.from?.pathname || '/app';
       navigate(redirectTo, { replace: true });
     } catch (error) {
+      setNeedsVerification(error.response?.data?.code === 'EMAIL_NOT_VERIFIED');
       if (!error.response) {
         setServerError(
           'Cannot reach the backend server. Check that VITE_API_URL is reachable and the server is running.'
@@ -91,6 +94,22 @@ export default function Login() {
               <AlertCircle className="w-4 h-4 text-light-error shrink-0" aria-hidden="true" />
               <span>{serverError}</span>
             </div>
+          )}
+
+          {location.state?.passwordResetMessage && !serverError && (
+            <div role="status" className="rounded border border-emerald-200 bg-emerald-50 p-sm font-label text-label-sm text-emerald-800">
+              {location.state.passwordResetMessage}
+            </div>
+          )}
+
+          {needsVerification && (
+            <Link
+              to="/verify-email"
+              state={{ email }}
+              className="font-label text-label-md text-electric-blue hover:text-bright-blue"
+            >
+              Enter your verification code or request a new one
+            </Link>
           )}
 
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-md">
@@ -139,24 +158,13 @@ export default function Login() {
                   Password
                 </label>
 
-                {/* Disabled Forgot-password control with "Coming soon" tooltip per DESIGN.md */}
-                <span className="relative group inline-flex items-center">
-                  <button
-                    type="button"
-                    aria-disabled="true"
-                    title="Coming soon"
-                    onClick={(e) => e.preventDefault()}
-                    className="font-label text-label-sm text-on-draft-container opacity-60 cursor-not-allowed rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue"
-                  >
-                    Forgot password?
-                  </button>
-                  <span
-                    role="tooltip"
-                    className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity absolute bottom-full right-0 mb-1 whitespace-nowrap rounded-sm bg-midnight-navy text-white px-2 py-1 font-label text-label-sm shadow-sm"
-                  >
-                    Coming soon
-                  </span>
-                </span>
+                <Link
+                  to="/forgot-password"
+                  state={{ email }}
+                  className="font-label text-label-sm text-electric-blue hover:text-bright-blue rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue"
+                >
+                  Forgot password?
+                </Link>
               </div>
 
               <div className="relative flex items-center">
