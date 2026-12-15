@@ -71,6 +71,9 @@ function TemplateThumb({ id }) {
 export default function InvoiceEditor({
   form,
   onFieldChange,
+  currencyConversion,
+  currencyConversionLoading = false,
+  currencyConversionError = '',
   onClientChange,
   onItemChange,
   onAddItem,
@@ -354,6 +357,7 @@ export default function InvoiceEditor({
           <select
             value={form.currency}
             onChange={(e) => onFieldChange('currency', e.target.value)}
+            disabled={currencyConversionLoading}
             className="w-full px-3 py-2 rounded bg-white text-body-md text-dark-navy border border-light-slate focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20"
           >
             {CURRENCY_OPTIONS.map((cur) => (
@@ -362,6 +366,21 @@ export default function InvoiceEditor({
               </option>
             ))}
           </select>
+          {currencyConversionLoading && (
+            <span className="font-body text-body-sm text-slate" role="status">
+              Getting reference exchange rate…
+            </span>
+          )}
+          {currencyConversionError && (
+            <span className="font-body text-body-sm text-light-error" role="alert">
+              {currencyConversionError}
+            </span>
+          )}
+          {currencyConversion && (
+            <span className="font-body text-body-sm text-slate" role="status">
+              Converted at {currencyConversion.rate.toLocaleString(undefined, { maximumSignificantDigits: 8 })} {currencyConversion.to} per {currencyConversion.from} · rate date {currencyConversion.date} · Frankfurter reference rate
+            </span>
+          )}
         </label>
       </div>
 
@@ -593,7 +612,7 @@ export default function InvoiceEditor({
         <button
           type="button"
           onClick={onSave}
-          disabled={saving}
+          disabled={saving || currencyConversionLoading}
           className="w-full inline-flex items-center justify-center px-md py-sm rounded bg-electric-blue text-white hover:bg-bright-blue disabled:opacity-60 font-label text-label-lg shadow-sm"
         >
           {saving ? 'Saving...' : isNew ? 'Save invoice' : 'Save changes'}

@@ -35,14 +35,18 @@ export default function WorkspaceSidebar({
   activeRoute = 'workspace',
 }) {
   const [templateFilter, setTemplateFilter] = useState('all');
+  const [statusFilter, setStatusFilter] = useState('all');
   const initials = getInitials(user?.name);
   const planLabel = user?.plan
     ? user.plan.charAt(0).toUpperCase() + user.plan.slice(1)
     : 'Free';
-  const filteredInvoices =
-    templateFilter === 'all'
-      ? invoices
-      : invoices.filter((invoice) => (invoice.template || 'freelancer') === templateFilter);
+  const filteredInvoices = invoices.filter((invoice) => {
+    const matchesTemplate =
+      templateFilter === 'all' || (invoice.template || 'freelancer') === templateFilter;
+    const matchesStatus =
+      statusFilter === 'all' || (invoice.status || 'draft').toLowerCase() === statusFilter;
+    return matchesTemplate && matchesStatus;
+  });
   const getTemplateLabel = (templateId) =>
     TEMPLATE_CATEGORIES.find((template) => template.id === templateId)?.label || 'Freelancer';
 
@@ -94,24 +98,42 @@ export default function WorkspaceSidebar({
             </span>
 
             {!loading && !error && invoices.length > 0 && (
-              <label className="flex flex-col gap-xs px-xs">
-                <span className="font-label text-label-sm text-brand-dark-muted">
-                  Template category
-                </span>
-                <select
-                  value={templateFilter}
-                  onChange={(event) => setTemplateFilter(event.target.value)}
-                  aria-label="Filter invoices by template category"
-                  className="w-full px-2.5 py-2 rounded bg-deep-navy text-white border border-brand-dark-border font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-brand-dark-accent"
-                >
-                  <option value="all">All categories</option>
-                  {TEMPLATE_CATEGORIES.map((template) => (
-                    <option key={template.id} value={template.id}>
-                      {template.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <>
+                <label className="flex flex-col gap-xs px-xs">
+                  <span className="font-label text-label-sm text-brand-dark-muted">
+                    Template category
+                  </span>
+                  <select
+                    value={templateFilter}
+                    onChange={(event) => setTemplateFilter(event.target.value)}
+                    aria-label="Filter invoices by template category"
+                    className="w-full px-2.5 py-2 rounded bg-deep-navy text-white border border-brand-dark-border font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-brand-dark-accent"
+                  >
+                    <option value="all">All categories</option>
+                    {TEMPLATE_CATEGORIES.map((template) => (
+                      <option key={template.id} value={template.id}>
+                        {template.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="flex flex-col gap-xs px-xs">
+                  <span className="font-label text-label-sm text-brand-dark-muted">
+                    Invoice status
+                  </span>
+                  <select
+                    value={statusFilter}
+                    onChange={(event) => setStatusFilter(event.target.value)}
+                    aria-label="Filter invoices by status"
+                    className="w-full px-2.5 py-2 rounded bg-deep-navy text-white border border-brand-dark-border font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-brand-dark-accent"
+                  >
+                    <option value="all">All statuses</option>
+                    <option value="draft">Draft</option>
+                    <option value="published">Published</option>
+                    <option value="paid">Paid</option>
+                  </select>
+                </label>
+              </>
             )}
 
             {loading ? (
@@ -166,7 +188,7 @@ export default function WorkspaceSidebar({
               <nav className="flex flex-col gap-xs" aria-label="Past invoices">
                 {filteredInvoices.length === 0 ? (
                   <p className="p-sm rounded bg-deep-navy/40 border border-brand-dark-border font-body text-body-md text-brand-dark-muted">
-                    No invoices use this template category yet.
+                    No invoices match these filters.
                   </p>
                 ) : filteredInvoices.map((inv) => {
                   const isActive = inv._id === activeInvoiceId;

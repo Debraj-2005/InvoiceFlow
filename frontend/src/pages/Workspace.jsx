@@ -95,6 +95,9 @@ export default function Workspace() {
   const [activeInvoiceId, setActiveInvoiceId] = useState(null);
   const [activeInvoiceNo, setActiveInvoiceNo] = useState('');
   const [form, setForm] = useState(() => createBlankForm(user));
+  const [currencyConversion, setCurrencyConversion] = useState(null);
+  const [currencyConversionLoading, setCurrencyConversionLoading] = useState(false);
+  const [currencyConversionError, setCurrencyConversionError] = useState('');
 
   const [editorLoading, setEditorLoading] = useState(false);
   const [editorLoadError, setEditorLoadError] = useState('');
@@ -156,6 +159,8 @@ export default function Workspace() {
     setPreviewLockedTemplate(null);
     setFieldErrors({});
     setSavedNotice(false);
+    setCurrencyConversion(null);
+    setCurrencyConversionError('');
     setForm(createBlankForm(user));
     setMobileTab('edit');
   }, [user]);
@@ -170,6 +175,8 @@ export default function Workspace() {
       setPreviewLockedTemplate(null);
       setFieldErrors({});
       setSavedNotice(false);
+      setCurrencyConversion(null);
+      setCurrencyConversionError('');
 
       try {
         const response = await api.get(`/api/invoices/${invoiceId}`);
@@ -203,10 +210,49 @@ export default function Workspace() {
     [loadInvoiceById]
   );
 
-  const handleFieldChange = useCallback((field, value) => {
+  const handleFieldChange = useCallback(async (field, value) => {
     setSavedNotice(false);
-    setForm((prev) => ({ ...prev, [field]: value }));
-  }, []);
+    if (field !== 'currency') {
+      setForm((prev) => ({ ...prev, [field]: value }));
+      return;
+    }
+
+    setCurrencyConversionError('');
+    setCurrencyConversion(null);
+    setCurrencyConversionLoading(true);
+    try {
+      const currentCurrency = form.currency || 'USD';
+      if (value === currentCurrency) return;
+
+      const response = await fetch(
+        `https://api.frankfurter.dev/v2/rate/${encodeURIComponent(currentCurrency.toLowerCase())}/${encodeURIComponent(value.toLowerCase())}`
+      );
+      const data = await response.json();
+      if (!response.ok || !Number.isFinite(Number(data?.rate)) || Number(data.rate) <= 0) {
+        throw new Error(data?.message || 'An exchange rate is not available for this currency pair.');
+      }
+
+      const rate = Number(data.rate);
+      setForm((prev) => ({
+        ...prev,
+        currency: value,
+        discount: roundCurrency((Number(prev.discount) || 0) * rate),
+        items: prev.items.map((item) => ({
+          ...item,
+          unitPrice: roundCurrency((Number(item.unitPrice) || 0) * rate),
+        })),
+      }));
+      setCurrencyConversion({ from: currentCurrency, to: value, rate, date: data.date });
+    } catch (error) {
+      setCurrencyConversionError(
+        error instanceof TypeError
+          ? 'Could not reach the exchange-rate service. Your currency and amounts were left unchanged.'
+          : `${error.message || 'Could not get an exchange rate.'} Your currency and amounts were left unchanged.`
+      );
+    } finally {
+      setCurrencyConversionLoading(false);
+    }
+  }, [form.currency]);
 
   const handleClientChange = useCallback((field, value) => {
     setSavedNotice(false);
@@ -645,7 +691,7 @@ export default function Workspace() {
               <button
                 type="button"
                 onClick={handleSave}
-                disabled={saving || editorLoading || Boolean(editorLoadError)}
+                disabled={saving || currencyConversionLoading || editorLoading || Boolean(editorLoadError)}
                 className="inline-flex items-center justify-center px-md py-sm rounded bg-white text-electric-blue border border-electric-blue hover:bg-light-primary-container/40 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors font-label text-label-md sm:text-label-lg"
               >
                 {saving ? 'Saving...' : 'Save'}
@@ -655,6 +701,7 @@ export default function Workspace() {
                 type="button"
                 onClick={handleDownloadPdf}
                 disabled={
+                  currencyConversionLoading ||
                   editorLoading ||
                   Boolean(editorLoadError) ||
                   (!activeInvoiceId && !previewLockedTemplate)
@@ -724,6 +771,9 @@ export default function Workspace() {
               <InvoiceEditor
                 form={form}
                 onFieldChange={handleFieldChange}
+                currencyConversion={currencyConversion}
+                currencyConversionLoading={currencyConversionLoading}
+                currencyConversionError={currencyConversionError}
                 onClientChange={handleClientChange}
                 onItemChange={handleItemChange}
                 onAddItem={handleAddItem}
