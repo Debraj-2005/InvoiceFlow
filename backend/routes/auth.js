@@ -94,7 +94,6 @@ router.post('/signup', async (req, res, next) => {
       return next(createError(400, 'EMAIL_EXISTS', 'An account with this email already exists'));
     }
 
-    const otp = makeOtp();
     const normalizedCountry = countryInput || 'IN';
     const user = new User({
       name: name.trim(),
@@ -105,28 +104,22 @@ router.post('/signup', async (req, res, next) => {
       plan: 'free',
       invoicesCreated: 0,
       signature: { type: 'typed', data: name.trim() },
-      isVerified: false,
-      emailVerified: false,
-      verificationOtpHash: hashToken(otp),
-      verificationOtpExpires: new Date(Date.now() + VERIFICATION_TTL_MS),
+      // Email verification is temporarily disabled while deployed SMTP is unavailable.
+      isVerified: true,
+      emailVerified: true,
+      verificationOtpHash: '',
+      verificationOtpExpires: null,
       verificationOtpAttempts: 0,
-      verificationLastSentAt: new Date(),
+      verificationLastSentAt: null,
     });
     await user.save();
-
-    try {
-      await sendVerificationEmail(normalizedEmail, otp);
-    } catch (err) {
-      console.error('SMTP ERROR:', err);
-      await User.deleteOne({ _id: user._id });
-      console.error('Verification email could not be sent:', err.message);
-      return next(createError(503, 'EMAIL_UNAVAILABLE', 'We could not send the verification email. Check SMTP settings and try again.'));
-    }
+    const token = signToken(user._id);
 
     return res.status(201).json({
       success: true,
-      email: normalizedEmail,
-      message: 'Account created. Check your email for the 6-digit verification code; it expires in 10 minutes.',
+      token,
+      user: sanitizeUser(user),
+      message: 'Account created successfully.',
     });
   } catch (error) {
     return next(error);
@@ -431,10 +424,6 @@ router.post('/login', async (req, res, next) => {
     const storedHash = user?.password || user?.passwordHash;
     if (!user || !storedHash || !(await bcrypt.compare(password, storedHash))) {
       return next(createError(400, 'INVALID_CREDENTIALS', 'Invalid email or password'));
-    }
-
-    if (!isUserVerified(user)) {
-      return next(createError(403, 'EMAIL_NOT_VERIFIED', 'Please verify your email first'));
     }
 
     const token = signToken(user._id);

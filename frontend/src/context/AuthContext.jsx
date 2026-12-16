@@ -73,7 +73,11 @@ export function AuthProvider({ children }) {
       password,
       country,
     });
-    return response.data;
+    const { token: newToken, user: newUser } = response.data;
+    localStorage.setItem(TOKEN_STORAGE_KEY, newToken);
+    setToken(newToken);
+    setUser(newUser);
+    return newUser;
   }, []);
 
   const verifyOtp = useCallback(async ({ email, otp }) => {

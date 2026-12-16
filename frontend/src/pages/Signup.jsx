@@ -81,16 +81,13 @@ export default function Signup() {
 
     setSubmitting(true);
     try {
-      const result = await signup({
+      await signup({
         name: name.trim(),
         email: email.trim(),
         password,
         country,
       });
-      setEmail(result.email || email.trim());
-      setOtpSent(true);
-      setResendCountdown(60);
-      setNotice('A verification code has been sent to your email.');
+      navigate('/app', { replace: true });
     } catch (error) {
       if (!error.response) {
         setServerError(
